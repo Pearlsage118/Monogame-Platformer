@@ -1,0 +1,52 @@
+﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Content;
+using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Reflection.Metadata;
+using System.Runtime.CompilerServices;
+
+namespace Tutorial1.Scripts
+{
+
+    internal class HUD
+    {
+        private SpriteFont userInterfaceFont;
+        private string HUDMessage;
+        private Texture2D livesIcon;
+        private Button startButton;
+        private Vector2 startButtonDimensions;
+
+        public void LoadContent(ContentManager content, GraphicsDeviceManager graphics)
+        {
+            startButtonDimensions = new Vector2(72, 144);
+            livesIcon = content.Load<Texture2D>("heart_16x16");
+            userInterfaceFont = content.Load<SpriteFont>("File");
+            startButton = new Button(content.Load<Texture2D>("Play01"),new Vector2((graphics.PreferredBackBufferWidth / 2 - startButtonDimensions.X), (graphics.PreferredBackBufferHeight - (graphics.PreferredBackBufferHeight /3 + startButtonDimensions.Y))));
+        }
+        public void Update(SceneManager scene)
+        {
+            startButton.Update(scene);
+        }
+        public void SetMessage(string message)
+        {
+            HUDMessage = message;
+        }
+
+        public void DrawString(SpriteBatch spriteBatch, Vector2 position, Color colour)
+        {
+            spriteBatch.DrawString(userInterfaceFont, HUDMessage, position,colour);
+        }
+        public void DrawLives(SpriteBatch sprite, Vector2 position, int playerLives)
+        {
+            for (int life = 0; life < playerLives; life++)
+            {
+                sprite.Draw(livesIcon, new Vector2(position.X + userInterfaceFont.MeasureString(HUDMessage).X + playerLives * livesIcon.Width, position.Y),
+                new Rectangle(0, 0, livesIcon.Width, livesIcon.Height), Color.White); // maybe add a number to the zeroes
+            }
+        }
+        public void DrawButton(SpriteBatch sprite)
+        {
+            startButton.Draw(sprite);
+        }
+    }
+}
