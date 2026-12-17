@@ -22,10 +22,14 @@ namespace Tutorial1.Scripts
             List<SoundEffect> sfx = new List<SoundEffect>();
             effectInstances = new List<SoundEffectInstance>();
             sfx.Add(content.Load<SoundEffect>(@"footstep_concrete_003"));
-            sfx.Add(content.Load<SoundEffect>(@"jump1"));
+            sfx.Add(content.Load<SoundEffect>(@"Jump"));
             sfx.Add(content.Load<SoundEffect>(@"error3"));
             sfx.Add(content.Load<SoundEffect>(@"footstep08"));
-            
+            sfx.Add(content.Load<SoundEffect>(@"PlayerFire"));
+            sfx.Add(content.Load<SoundEffect>(@"CoinSFX"));
+            sfx.Add(content.Load<SoundEffect>(@"LoseLife"));
+            sfx.Add(content.Load<SoundEffect>(@"Health"));
+
             for (int sfxnum= 0; sfxnum< sfx.Count; sfxnum++)
             {
                 effectInstances.Add(sfx[sfxnum].CreateInstance());
@@ -44,7 +48,7 @@ namespace Tutorial1.Scripts
         public void PlaySFX(float volume, int effectNum)
         {
             effectInstances[effectNum].Volume = volume;
-           // effectInstances[effectNum].Play();
+            effectInstances[effectNum].Play();
         }
         public void PlaySong(int index, bool isRepeating)
         {

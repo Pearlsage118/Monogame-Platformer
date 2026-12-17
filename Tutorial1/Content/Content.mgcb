@@ -117,6 +117,13 @@
 /processorParam:Version=3.8.5.1
 /build:coin.png
 
+#begin Coin.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Coin.wav;CoinSFX.wav
+
 #begin error3.ogg
 /importer:OggImporter
 /processor:SoundEffectProcessor
@@ -179,6 +186,13 @@
 /processorParam:Version=3.8.5.1
 /build:footstep08.ogg
 
+#begin Health.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Health.wav
+
 #begin heart_16x16.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -205,12 +219,26 @@
 /processorParam:Version=3.8.5.1
 /build:hplat1.png
 
+#begin Jump.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Jump.wav
+
 #begin jump1.ogg
 /importer:OggImporter
 /processor:SoundEffectProcessor
 /processorParam:Quality=Best
 /processorParam:Version=3.8.5.1
 /build:jump1.ogg
+
+#begin LoseLife.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:LoseLife.wav
 
 #begin Mission Plausible.ogg
 /importer:OggImporter
@@ -283,6 +311,13 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:play01.png
+
+#begin PlayerFire.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:PlayerFire.wav
 
 #begin Quit.png
 /importer:TextureImporter

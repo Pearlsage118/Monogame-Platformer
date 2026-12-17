@@ -56,7 +56,6 @@ namespace Tutorial1.Scripts
 
             lastMouseState = mouse;
         }
-        public bool GetRestart() => restart;
         public void Draw(SpriteBatch spriteBatch)
         {
             spriteBatch.Draw(entitySprite, position, shade);

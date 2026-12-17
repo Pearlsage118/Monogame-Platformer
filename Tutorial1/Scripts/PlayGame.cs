@@ -198,8 +198,9 @@ namespace Tutorial1.Scripts
             //player collides with healthUp
             for (int i = 0; i < healthUps.Count; i++)
             {
-                if (playerCollider.Intersects(healthUps[i].GetCollider()))
+                if (playerCollider.Intersects(healthUps[i].GetCollider()) && healthUps[i].inUse == true)
                 {
+                    gameAudio.PlaySFX(0.15f, 7);
                     healthUps[i].IncreaseHealth(player);
                     healthUps[i].inUse = false;
                 }
@@ -207,8 +208,9 @@ namespace Tutorial1.Scripts
             //player colliders with coin
             for (int i = 0; i < Coins.Count; i++)
             {
-                if (playerCollider.Intersects(Coins[i].GetCollider()))
+                if (playerCollider.Intersects(Coins[i].GetCollider()) && Coins[i].inUse == true)
                 {
+                    gameAudio.PlaySFX(0.15f, 5);
                     Coins[i].IncreaseScore(player);
                     Coins[i].inUse = false;
                 }
@@ -273,7 +275,7 @@ namespace Tutorial1.Scripts
             if (keyState.IsKeyDown(Keys.D))
             {
                 player.SetAnimationState(E_ANIMATIONS.RIGHT);
-                player.Right(0.25f, 0);
+                player.Right(0.15f, 0);
                 player.SetCurrentFrame(delta);
                 if (player.GetCanScroll())
                 {
@@ -293,7 +295,7 @@ namespace Tutorial1.Scripts
             {
                 isShooting = true;
                 canShoot = false;
-                gameAudio.PlaySFX(0.15f, 2);
+                gameAudio.PlaySFX(0.15f, 4);
                 for (int i = 0; i < playerBullets.Count; i++)
                 {
                     if (playerBullets[i].GetInUse() == false)
@@ -347,7 +349,7 @@ namespace Tutorial1.Scripts
             {
                 isShooting = true;
                 canShoot = false;
-                gameAudio.PlaySFX(0.15f, 2);
+                gameAudio.PlaySFX(0.15f, 4);
                 for (int i = 0; i < playerBullets.Count; i++)
                 {
                     if (playerBullets2[i].GetInUse() == false)
@@ -365,6 +367,7 @@ namespace Tutorial1.Scripts
             {
                 if (playerBullets2[i].GetInUse())
                 {
+                    gameAudio.PlaySFX(0.15f, 4);
                     playerBullets2[i].Update(gameLevel, true);
                 }
             }
@@ -429,6 +432,7 @@ namespace Tutorial1.Scripts
                 {
                     enemyBullets[i].ResetProjectile();
                     player.ReduceLife();
+                    gameAudio.PlaySFX(0.15f, 6);
                 }
             }
 
@@ -451,13 +455,13 @@ namespace Tutorial1.Scripts
                     {
                         enemyList[i].SetAnimationState(E_ANIMATIONS.LEFT);
                         enemyList[i].SetCurrentFrame(delta);
-                        enemyList[i].Left(0.1f, 3);
+                        enemyList[i].Left(0,2);
                     }
                     if (enemyList[i].direction == 1)
                     {
                         enemyList[i].SetAnimationState(E_ANIMATIONS.RIGHT);
                         enemyList[i].SetCurrentFrame(delta);
-                        enemyList[i].Right(0.1f, 3);
+                        enemyList[i].Right(0,2);
                     }
                     if (!enemyList[i].isOnfloor())
                     {
@@ -472,13 +476,13 @@ namespace Tutorial1.Scripts
                     {
                         projectileEnemies[i].SetAnimationState(E_ANIMATIONS.LEFT);
                         projectileEnemies[i].SetCurrentFrame(delta);
-                        projectileEnemies[i].Left(0.1f, 3);
+                        projectileEnemies[i].Left(0, 2);
                     }
                     if (projectileEnemies[i].direction == 1)
                     {
                         projectileEnemies[i].SetAnimationState(E_ANIMATIONS.RIGHT);
                         projectileEnemies[i].SetCurrentFrame(delta);
-                        projectileEnemies[i].Right(0.1f, 3);
+                        projectileEnemies[i].Right(0, 2);
                     }
                     if (!projectileEnemies[i].isOnfloor())
                     {
@@ -495,8 +499,8 @@ namespace Tutorial1.Scripts
                     {
                         if (enemyList[i].CollidesWith(player) == true && enemyList[i].inUse || bats[bat].CollidesWith(player) && bats[bat].inUse || projectileEnemies[shooter].CollidesWith(player) && projectileEnemies[shooter].inUse)
                         {
-                            gameAudio.PlaySFX(0.25f, 2);
                             player.ReduceLife();
+                            gameAudio.PlaySFX(0.15f, 6);
                             player.ResetPos();
                             enemyList[i].ResetPos();
                             bats[bat].ResetPos();

@@ -26,11 +26,11 @@ namespace Tutorial1.Scripts
             // Horizontal tracking alignment check
             if (currentPos.X < playerPos.X) 
             { 
-                Right(0.1f,3);
+                Right(0,2);
             }
             else if (currentPos.X > playerPos.X) 
             {
-                Left(0.1f,3);
+                Left(0, 2);
             }
 
             // Vertical tracking alignment check
