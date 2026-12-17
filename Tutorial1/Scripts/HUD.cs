@@ -24,8 +24,8 @@ namespace Tutorial1.Scripts
             livesIcon = content.Load<Texture2D>("heart_16x16");
             userInterfaceFont = content.Load<SpriteFont>("File");
             startButton = new Button(content.Load<Texture2D>("Play01"),new Vector2((graphics.PreferredBackBufferWidth / 2 - startButtonDimensions.X), (graphics.PreferredBackBufferHeight - (graphics.PreferredBackBufferHeight /3 + startButtonDimensions.Y))), ("Start"));
-            continueButton = new Button(content.Load<Texture2D>("Play01"), new Vector2((graphics.PreferredBackBufferWidth / 3 + startButtonDimensions.X), (graphics.PreferredBackBufferHeight - (graphics.PreferredBackBufferHeight / 3 + startButtonDimensions.Y))), ("Retry"));
-            endGameButton = new Button(content.Load<Texture2D>("Play01"), new Vector2((graphics.PreferredBackBufferWidth / 2 + startButtonDimensions.X), (graphics.PreferredBackBufferHeight - (graphics.PreferredBackBufferHeight / 3 + startButtonDimensions.Y))), ("End"));
+            continueButton = new Button(content.Load<Texture2D>("Restart"), new Vector2((graphics.PreferredBackBufferWidth / 3 + startButtonDimensions.X), (graphics.PreferredBackBufferHeight - (graphics.PreferredBackBufferHeight / 3 + startButtonDimensions.Y))), ("Retry"));
+            endGameButton = new Button(content.Load<Texture2D>("Quit"), new Vector2((graphics.PreferredBackBufferWidth / 2 + startButtonDimensions.X), (graphics.PreferredBackBufferHeight - (graphics.PreferredBackBufferHeight / 3 + startButtonDimensions.Y))), ("End"));
         }
         public void Update(SceneManager scene)
         {

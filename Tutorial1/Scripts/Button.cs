@@ -15,6 +15,8 @@ namespace Tutorial1.Scripts
         private Color shade = Color.White;
         private MouseState lastMouseState;
         private string buttonType;
+        public bool restart;
+        public static Button self;
 
         public Button(Texture2D sprite, Vector2 pos, string button)
         {
@@ -22,6 +24,7 @@ namespace Tutorial1.Scripts
             position = pos;
             buttonType = button;
             rect = new Rectangle((int)position.X,(int)position.Y,sprite.Width,sprite.Height);
+            self = this;
         }
 
         public void Update(SceneManager scene)
@@ -38,7 +41,8 @@ namespace Tutorial1.Scripts
                 }
                 if (mouse.LeftButton == ButtonState.Pressed && lastMouseState.LeftButton == ButtonState.Released && buttonType == ("Retry"))
                 {
-                    scene.SwitchState(E_GameStates.MENU);
+                    restart = true;
+                    scene.SwitchState(E_GameStates.GAME);
                 }
                 if (mouse.LeftButton == ButtonState.Pressed && lastMouseState.LeftButton == ButtonState.Released && buttonType == ("Exit"))
                 {
@@ -52,7 +56,7 @@ namespace Tutorial1.Scripts
 
             lastMouseState = mouse;
         }
-
+        public bool GetRestart() => restart;
         public void Draw(SpriteBatch spriteBatch)
         {
             spriteBatch.Draw(entitySprite, position, shade);

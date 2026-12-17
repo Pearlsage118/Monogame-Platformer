@@ -26,9 +26,11 @@ namespace Tutorial1.Scripts
         private int currentlevelNum;
         public Audio gameAudio;
         public Player player;
+        public static Level self;
 
         public Level()
         {
+            self = this;
             currentlevelNum = 1;
             BuildNewLevel();
         }

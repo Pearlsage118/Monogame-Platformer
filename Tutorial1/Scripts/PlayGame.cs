@@ -183,8 +183,12 @@ namespace Tutorial1.Scripts
                 gameAudio.PlaySong(1, true);
                 isPlaying = true;
             }
-
-
+            //Gameover reset button
+            if (Button.self.restart)
+            {
+                ResetAll(graphicsDevice);
+                Button.self.restart = false;
+            }
 
             //PLAYER COLLIDER
             Rectangle playerCollider = new Rectangle((int)player.currentPos.X, (int)player.currentPos.Y, 52, 72);
