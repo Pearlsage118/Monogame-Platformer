@@ -58,12 +58,12 @@ namespace Tutorial1.Scripts
                     }
                     if (tileToken == 'C')
                     {
-                        Vector2 spawnPos = new Vector2(wallDimensions.X * col, wallDimensions.Y * row);
+                        Vector2 spawnPos = new Vector2(wallDimensions.X * col + wallDimensions.X/2, wallDimensions.Y * row + wallDimensions.Y/2);
                         coinPickUps.Add(spawnPos);
                     }
                     if (tileToken == 'H')
                     {
-                        Vector2 spawnPos = new Vector2(wallDimensions.X * col, wallDimensions.Y * row);
+                        Vector2 spawnPos = new Vector2(wallDimensions.X * col + wallDimensions.X / 2, wallDimensions.Y * row + wallDimensions.Y / 2);
                         healthPickUps.Add(spawnPos);
                     }
                     if (tileToken == 'P')
@@ -89,8 +89,6 @@ namespace Tutorial1.Scripts
             {
                 Console.WriteLine(line);
             }
-
-
         }
 
         public void NextLevel()

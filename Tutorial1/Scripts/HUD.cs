@@ -17,6 +17,7 @@ namespace Tutorial1.Scripts
         private Button continueButton;
         private Button endGameButton;
         private Vector2 startButtonDimensions;
+        private Player player;
 
         public void LoadContent(ContentManager content, GraphicsDeviceManager graphics)
         {
@@ -25,7 +26,7 @@ namespace Tutorial1.Scripts
             userInterfaceFont = content.Load<SpriteFont>("File");
             startButton = new Button(content.Load<Texture2D>("Play01"),new Vector2((graphics.PreferredBackBufferWidth / 2 - startButtonDimensions.X), (graphics.PreferredBackBufferHeight - (graphics.PreferredBackBufferHeight /3 + startButtonDimensions.Y))), ("Start"));
             continueButton = new Button(content.Load<Texture2D>("Restart"), new Vector2((graphics.PreferredBackBufferWidth / 3 + startButtonDimensions.X), (graphics.PreferredBackBufferHeight - (graphics.PreferredBackBufferHeight / 3 + startButtonDimensions.Y))), ("Retry"));
-            endGameButton = new Button(content.Load<Texture2D>("Quit"), new Vector2((graphics.PreferredBackBufferWidth / 2 + startButtonDimensions.X), (graphics.PreferredBackBufferHeight - (graphics.PreferredBackBufferHeight / 3 + startButtonDimensions.Y))), ("End"));
+            endGameButton = new Button(content.Load<Texture2D>("Quit"), new Vector2((graphics.PreferredBackBufferWidth / 2 + startButtonDimensions.X), (graphics.PreferredBackBufferHeight - (graphics.PreferredBackBufferHeight / 3 + startButtonDimensions.Y))), ("Exit"));
         }
         public void Update(SceneManager scene)
         {
@@ -37,6 +38,12 @@ namespace Tutorial1.Scripts
         {
             HUDMessage = message;
         }
+        public void SetScore(string text)
+        {
+            HUDMessage = text + " " + Player.self.score;
+        }
+
+
 
         public void DrawString(SpriteBatch spriteBatch, Vector2 position, Color colour)
         {

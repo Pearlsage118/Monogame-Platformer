@@ -11,9 +11,10 @@ namespace Tutorial1.Scripts
         public int initialLives;
         public int score;
         public int direction;
-
+        public static Player self;
         public Player(Vector2 position, int startingLives, Level level, Rectangle bounds, Audio GameAudio) : base(position, level, bounds, 2.0f, GameAudio)
         {
+            self = this;
             currentLives = startingLives;
             initialLives = startingLives;
             score = 0;

@@ -24,18 +24,21 @@ namespace Tutorial1.Scripts
         { 
             Vector2 playerPos = targetPlayer.GetPos();
             // Horizontal tracking alignment check
-            if (currentPos.X < playerPos.X) 
-            { 
-                Right(0,2);
-            }
-            else if (currentPos.X > playerPos.X) 
+            if (inUse)
             {
-                Left(0, 2);
-            }
+                if (currentPos.X < playerPos.X)
+                {
+                    Right(0, 2);
+                }
+                else if (currentPos.X > playerPos.X)
+                {
+                    Left(0, 2);
+                }
 
-            // Vertical tracking alignment check
-            if (currentPos.Y < playerPos.Y) { Down(movementSpeed); }
-            else if (currentPos.Y > playerPos.Y) { Up(movementSpeed); }
+                // Vertical tracking alignment check
+                if (currentPos.Y < playerPos.Y) { Down(movementSpeed); }
+                else if (currentPos.Y > playerPos.Y) { Up(movementSpeed); }
+            }
         }
 
 

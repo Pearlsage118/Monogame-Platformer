@@ -6,13 +6,12 @@ using System.Security.Cryptography.X509Certificates;
 
 namespace Tutorial1.Scripts
 {
-    public enum E_ProjectileAnimations
-    {
-        LEFT,
-        RIGHT,
-    }
+
     internal class Projectile
     {
+
+
+
         private bool inUse;
         private ContentManager content;
         private GraphicsDevice graphicsDevice;
@@ -22,7 +21,7 @@ namespace Tutorial1.Scripts
         private int speed;
 
 
-        public Projectile(ContentManager content, GraphicsDevice graphicsDev, GraphicsDeviceManager graphicsManager, int speed )
+        public Projectile(ContentManager content, GraphicsDevice graphicsDev, GraphicsDeviceManager graphicsManager, int speed)
         {
             this.content = content;
             graphicsDevice = graphicsDev;
@@ -67,10 +66,10 @@ namespace Tutorial1.Scripts
             }
 
         }
+
         public void Draw(SpriteBatch spriteBatch)
         {
             spriteBatch.Draw(projectileTex[0], currentPos, Color.White);
-
         }
 
         public bool CollidesWith(Creature creature)
@@ -97,5 +96,7 @@ namespace Tutorial1.Scripts
             currentPos = Vector2.Zero;
         }
         public Vector2 GetCurrentPos() => currentPos;
+
+
     }
 }

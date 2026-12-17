@@ -13,7 +13,8 @@ namespace Tutorial1.Scripts
     {
         MENU,
         GAME,
-        GAME_OVER
+        GAME_OVER,
+        VICTORY
     }
 
 
@@ -24,6 +25,7 @@ namespace Tutorial1.Scripts
         private Menu menuScene;
         private PlayGame playScene;
         private GameOver gameOverScene;
+        private Victory victoryScene;
         private HUD HUD;
         private Audio gameAudio;
         private ContentManager contentManager;
@@ -34,6 +36,7 @@ namespace Tutorial1.Scripts
             currentSceneState = E_GameStates.MENU;
             playScene = new PlayGame(contentManager,gameAudio);
             gameOverScene = new GameOver(3.0,contentManager,gameAudio);
+            victoryScene = new Victory(contentManager, gameAudio);
             HUD = new HUD();
         }
 
@@ -59,7 +62,7 @@ namespace Tutorial1.Scripts
             {
                 case E_GameStates.MENU:
                     SwitchState(menuScene.Update(game));
-                    HUD.SetMessage("This menu :)");
+                    HUD.SetMessage("menu :)");
                     break;
 
 
@@ -71,6 +74,11 @@ namespace Tutorial1.Scripts
                 case E_GameStates.GAME_OVER:
                     SwitchState(gameOverScene.Update(game));
                     HUD.SetMessage("GAME OVER");
+                    break;
+
+                case E_GameStates.VICTORY:
+                    SwitchState(victoryScene.Update(game));
+                    HUD.SetMessage("YOU WIN!");
                     break;
 
             }
@@ -89,24 +97,14 @@ namespace Tutorial1.Scripts
                 case E_GameStates.GAME_OVER:
                     gameOverScene.Draw(graphicsDevice,spriteBatch, HUD, graphics);
                     break;
+                case E_GameStates.VICTORY:
+                    victoryScene.Draw(graphicsDevice, spriteBatch, HUD, graphics);
+                    break;
 
             }
             spriteBatch.Begin();
             float centerScreenX = (playScene.GetLevelWH().X / 2f) - 250f;
             Vector2 overlayTextPosition = new Vector2(centerScreenX, 10f);
-
-            if (currentSceneState == E_GameStates.MENU)
-            {
-                // HUD.DrawString(spriteBatch, overlayTextPosition, Color.White);
-            }
-            else if (currentSceneState == E_GameStates.GAME)
-            {
-                
-            }
-            else if (currentSceneState == E_GameStates.GAME_OVER)
-            {
-                // HUD.DrawString(spriteBatch, overlayTextPosition, Color.White);
-            }
             spriteBatch.End();
         }
     }
