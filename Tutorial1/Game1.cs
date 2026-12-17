@@ -11,9 +11,10 @@ namespace Tutorial1
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
         private SceneManager _sceneManager;
-
+        public static Game1 self;
         public Game1()
         {
+            self = this;
             _graphics = new GraphicsDeviceManager(this);
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
@@ -23,12 +24,13 @@ namespace Tutorial1
         }
 
 
+
         protected override void Initialize()
         {
             _sceneManager = new SceneManager(Content);
             base.Initialize();
         }
-
+        public void Quit() => Exit();
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);

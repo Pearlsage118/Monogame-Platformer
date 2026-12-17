@@ -60,7 +60,7 @@ namespace Tutorial1.Scripts
             gameHud.DrawString(spriteBatch, new Vector2((graphics.PreferredBackBufferWidth / 2 - 150), (graphics.PreferredBackBufferHeight / 2 - 150)), Color.White);
             gameHud.SetMessage("Press the button to begin!");
             gameHud.DrawString(spriteBatch, new Vector2((graphics.PreferredBackBufferWidth / 2 - 175), (graphics.PreferredBackBufferHeight / 2 - 100)), Color.White);
-            gameHud.DrawButton(spriteBatch);
+            gameHud.DrawStartButton(spriteBatch);
             spriteBatch.End();
         }   
     }

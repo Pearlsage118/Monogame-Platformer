@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Input;
 using System;
+using System.Security.Cryptography.X509Certificates;
 
 namespace Tutorial1.Scripts
 {
@@ -13,11 +14,13 @@ namespace Tutorial1.Scripts
         private Rectangle rect;
         private Color shade = Color.White;
         private MouseState lastMouseState;
+        private string buttonType;
 
-        public Button(Texture2D sprite, Vector2 pos)
+        public Button(Texture2D sprite, Vector2 pos, string button)
         {
             entitySprite = sprite;
             position = pos;
+            buttonType = button;
             rect = new Rectangle((int)position.X,(int)position.Y,sprite.Width,sprite.Height);
         }
 
@@ -29,10 +32,17 @@ namespace Tutorial1.Scripts
             if (cursor.Intersects(rect))
             {
                 shade = Color.DarkGray;
-                if (mouse.LeftButton == ButtonState.Pressed && lastMouseState.LeftButton == ButtonState.Released)
+                if (mouse.LeftButton == ButtonState.Pressed && lastMouseState.LeftButton == ButtonState.Released && buttonType == ("Start"))
                 {
-                    Console.WriteLine("button clicked");
                     scene.SwitchState(E_GameStates.GAME);
+                }
+                if (mouse.LeftButton == ButtonState.Pressed && lastMouseState.LeftButton == ButtonState.Released && buttonType == ("Retry"))
+                {
+                    scene.SwitchState(E_GameStates.MENU);
+                }
+                if (mouse.LeftButton == ButtonState.Pressed && lastMouseState.LeftButton == ButtonState.Released && buttonType == ("Exit"))
+                {
+                    Game1.self.Quit();
                 }
             }
             else

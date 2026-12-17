@@ -14,6 +14,8 @@ namespace Tutorial1.Scripts
         private string HUDMessage;
         private Texture2D livesIcon;
         private Button startButton;
+        private Button continueButton;
+        private Button endGameButton;
         private Vector2 startButtonDimensions;
 
         public void LoadContent(ContentManager content, GraphicsDeviceManager graphics)
@@ -21,11 +23,15 @@ namespace Tutorial1.Scripts
             startButtonDimensions = new Vector2(72, 144);
             livesIcon = content.Load<Texture2D>("heart_16x16");
             userInterfaceFont = content.Load<SpriteFont>("File");
-            startButton = new Button(content.Load<Texture2D>("Play01"),new Vector2((graphics.PreferredBackBufferWidth / 2 - startButtonDimensions.X), (graphics.PreferredBackBufferHeight - (graphics.PreferredBackBufferHeight /3 + startButtonDimensions.Y))));
+            startButton = new Button(content.Load<Texture2D>("Play01"),new Vector2((graphics.PreferredBackBufferWidth / 2 - startButtonDimensions.X), (graphics.PreferredBackBufferHeight - (graphics.PreferredBackBufferHeight /3 + startButtonDimensions.Y))), ("Start"));
+            continueButton = new Button(content.Load<Texture2D>("Play01"), new Vector2((graphics.PreferredBackBufferWidth / 3 + startButtonDimensions.X), (graphics.PreferredBackBufferHeight - (graphics.PreferredBackBufferHeight / 3 + startButtonDimensions.Y))), ("Retry"));
+            endGameButton = new Button(content.Load<Texture2D>("Play01"), new Vector2((graphics.PreferredBackBufferWidth / 2 + startButtonDimensions.X), (graphics.PreferredBackBufferHeight - (graphics.PreferredBackBufferHeight / 3 + startButtonDimensions.Y))), ("End"));
         }
         public void Update(SceneManager scene)
         {
             startButton.Update(scene);
+            continueButton.Update(scene);
+            endGameButton.Update(scene);
         }
         public void SetMessage(string message)
         {
@@ -44,9 +50,17 @@ namespace Tutorial1.Scripts
                 new Rectangle(0, 0, livesIcon.Width, livesIcon.Height), Color.White); // maybe add a number to the zeroes
             }
         }
-        public void DrawButton(SpriteBatch sprite)
+        public void DrawStartButton(SpriteBatch sprite)
         {
             startButton.Draw(sprite);
+        }
+        public void DrawContinueButton(SpriteBatch sprite)
+        {
+            continueButton.Draw(sprite);
+        }
+        public void DrawEndButton(SpriteBatch sprite)
+        {
+            endGameButton.Draw(sprite);
         }
     }
 }

@@ -43,12 +43,13 @@ namespace Tutorial1.Scripts
         }
         public void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch, HUD gameHud, GraphicsDeviceManager graphics)
         {
-            // Game Over screen will be Maroon Red
             graphicsDevice.Clear(Color.Black);
 
             spriteBatch.Begin();
             gameHud.SetMessage("GAME OVER");
             gameHud.DrawString(spriteBatch, new Vector2((graphics.PreferredBackBufferWidth / 2 - 100), (graphics.PreferredBackBufferHeight / 2 - 150)), Color.DarkRed);
+            gameHud.DrawContinueButton(spriteBatch);
+            gameHud.DrawEndButton(spriteBatch);
             spriteBatch.End();
         }
 

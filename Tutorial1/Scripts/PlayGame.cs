@@ -177,7 +177,6 @@ namespace Tutorial1.Scripts
                 }
             }
 
-
             //audio
             if (!isPlaying)
             {
