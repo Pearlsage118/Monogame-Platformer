@@ -78,6 +78,13 @@
 /processorParam:Version=3.8.5.1
 /build:castle_grey.png
 
+#begin Caves.wav
+/importer:WavImporter
+/processor:SongProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Caves.wav
+
 #begin CaveWall.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -494,4 +501,11 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Wall1.png
+
+#begin winSong.mp3
+/importer:Mp3Importer
+/processor:SongProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:winSong.mp3
 

@@ -38,9 +38,11 @@ namespace Tutorial1.Scripts
             songs = new List<Song>();
             Song gameSong = content.Load<Song>("Farm Frolics");
             songs.Add(gameSong);
-            gameSong = content.Load<Song>("Mission Plausible");
+            gameSong = content.Load<Song>("Caves");
             songs.Add(gameSong);
             gameSong = content.Load<Song>("Sad Descent");
+            songs.Add(gameSong);
+            gameSong = content.Load<Song>("winSong");
             songs.Add(gameSong);
 
         }
@@ -53,7 +55,7 @@ namespace Tutorial1.Scripts
         public void PlaySong(int index, bool isRepeating)
         {
             MediaPlayer.IsRepeating = isRepeating;
-          //  MediaPlayer.Play(songs[index]);
+            MediaPlayer.Play(songs[index]);
         }
 
     }

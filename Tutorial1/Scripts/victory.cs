@@ -21,7 +21,7 @@ namespace Tutorial1.Scripts
         {
             if (!isPlaying)
             {
-                gameAudio.PlaySong(2, true);
+                gameAudio.PlaySong(3, true);
                 isPlaying = true;
             }
 

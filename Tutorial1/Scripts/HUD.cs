@@ -17,7 +17,7 @@ namespace Tutorial1.Scripts
         private Button continueButton;
         private Button endGameButton;
         private Vector2 startButtonDimensions;
-        private Player player;
+
 
         public void LoadContent(ContentManager content, GraphicsDeviceManager graphics)
         {
@@ -42,19 +42,16 @@ namespace Tutorial1.Scripts
         {
             HUDMessage = text + " " + Player.self.score;
         }
-
-
-
         public void DrawString(SpriteBatch spriteBatch, Vector2 position, Color colour)
         {
             spriteBatch.DrawString(userInterfaceFont, HUDMessage, position,colour);
         }
         public void DrawLives(SpriteBatch sprite, Vector2 position, int playerLives)
         {
-            for (int life = 0; life < playerLives; life++)
+            for (int life = 0; life < Player.self.currentLives; life++)
             {
                 sprite.Draw(livesIcon, new Vector2(position.X + userInterfaceFont.MeasureString(HUDMessage).X + playerLives * livesIcon.Width, position.Y),
-                new Rectangle(0, 0, livesIcon.Width, livesIcon.Height), Color.White); // maybe add a number to the zeroes
+                new Rectangle(0, 0, livesIcon.Width, livesIcon.Height), Color.White);
             }
         }
         public void DrawStartButton(SpriteBatch sprite)
