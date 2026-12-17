@@ -38,8 +38,8 @@ namespace Tutorial1.Scripts
 
         //Fire Mechanic Variables
         private double shotTimer;
-        private List<Projectile> playerBullets;
-        private List<Projectile> playerBullets2;
+        private List<Projectile> playerBulletsRight;
+        private List<Projectile> playerBulletsLeft;
         private List<Projectile> enemyBullets;
         private bool isShooting;
         private bool canShoot;
@@ -68,8 +68,8 @@ namespace Tutorial1.Scripts
             JumpIsPressed = false;
             // Instantiate Object Lists
 
-            playerBullets = new List<Projectile>();
-            playerBullets2 = new List<Projectile>();
+            playerBulletsRight = new List<Projectile>();
+            playerBulletsLeft = new List<Projectile>();
             enemyBullets = new List<Projectile>();
             Coins = new List<Score>();
             healthUps = new List<HealthUp>();
@@ -100,45 +100,45 @@ namespace Tutorial1.Scripts
             graphics.PreferredBackBufferHeight = 768;
             graphics.ApplyChanges();
 
-                for (int i = 0; i < maxPlayerBullets; i++)
+                for (int fire= 0; fire< maxPlayerBullets; fire++)
                 {
-                    playerBullets.Add(new Projectile(content, graphicsDevice, graphics, 20));
-                    playerBullets[i].LoadContent("FireBoltRight");
+                    playerBulletsRight.Add(new Projectile(content, graphicsDevice, graphics, 20));
+                    playerBulletsRight[fire].LoadContent("FireBoltRight");
                 }
-                for (int i = 0; i < maxPlayerBullets; i++)
+                for (int fire= 0; fire< maxPlayerBullets; fire++)
                 {
-                    playerBullets2.Add(new Projectile(content, graphicsDevice, graphics, 20));
-                    playerBullets2[i].LoadContent("coin");
+                    playerBulletsLeft.Add(new Projectile(content, graphicsDevice, graphics, 20));
+                    playerBulletsLeft[fire].LoadContent("coin");
                 }
-                for (int i = 0; i < maxEnemyBullets; i++)
+                for (int arrow = 0; arrow < maxEnemyBullets; arrow++)
                 {
                     enemyBullets.Add(new Projectile(content, graphicsDevice, graphics, 15));
-                    enemyBullets[i].LoadContent("Arrow");
+                    enemyBullets[arrow].LoadContent("Arrow");
                 }
-                for (int i = 0; i < gameLevel.batSpawnPoints.Count; i++)
+                for (int bat = 0; bat < gameLevel.batSpawnPoints.Count; bat++)
                 {
-                    bats.Add(new Enemy(gameLevel.batSpawnPoints[i], gameLevel, new Rectangle(0, 0, 32, 32), gameAudio));
-                    bats[i].LoadContent(content, "bat enemy 32x32");
+                    bats.Add(new Enemy(gameLevel.batSpawnPoints[bat], gameLevel, new Rectangle(0, 0, 32, 32), gameAudio));
+                    bats[bat].LoadContent(content, "bat enemy 32x32");
                 }
-                for (int i = 0; i < gameLevel._enemySpawnPoints.Count; i++)
+                for (int orc = 0; orc < gameLevel._enemySpawnPoints.Count; orc++)
                 {
-                    enemyList.Add(new Enemy(gameLevel._enemySpawnPoints[i], gameLevel, new Rectangle(0, 0, 52, 72), gameAudio));
-                    enemyList[i].LoadContent(content, "Orc2");
+                    enemyList.Add(new Enemy(gameLevel._enemySpawnPoints[orc], gameLevel, new Rectangle(0, 0, 52, 72), gameAudio));
+                    enemyList[orc].LoadContent(content, "Orc2");
                 }
-                for (int i = 0; i < gameLevel.rangeSpawnPoints.Count; i++)
+                for (int shooter = 0; shooter < gameLevel.rangeSpawnPoints.Count; shooter++)
                 {
-                    projectileEnemies.Add(new Enemy(gameLevel.rangeSpawnPoints[i], gameLevel, new Rectangle(52 * 6, 0, 52, 72), gameAudio));
-                    projectileEnemies[i].LoadContent(content, "Orc2");
+                    projectileEnemies.Add(new Enemy(gameLevel.rangeSpawnPoints[shooter], gameLevel, new Rectangle(52 * 6, 0, 52, 72), gameAudio));
+                    projectileEnemies[shooter].LoadContent(content, "Orc2");
                 }
-                for (int i = 0; i < gameLevel.coinPickUps.Count; i++)
+                for (int coin = 0; coin < gameLevel.coinPickUps.Count; coin++)
                 {
-                    Coins.Add(new Score(gameLevel.coinPickUps[i], gameLevel, new Rectangle(0, 0, 16, 16)));
-                    Coins[i].LoadContent(content, "coin");
+                    Coins.Add(new Score(gameLevel.coinPickUps[coin], gameLevel, new Rectangle(0, 0, 16, 16)));
+                    Coins[coin].LoadContent(content, "coin");
                 }
-                for (int i = 0; i < gameLevel.healthPickUps.Count; i++)
+                for (int heart = 0; heart < gameLevel.healthPickUps.Count; heart++)
                 {
-                    healthUps.Add(new HealthUp(gameLevel.healthPickUps[i], gameLevel, new Rectangle(0, 0, 16, 16)));
-                    healthUps[i].LoadContent(content, "heart_16x16");
+                    healthUps.Add(new HealthUp(gameLevel.healthPickUps[heart], gameLevel, new Rectangle(0, 0, 16, 16)));
+                    healthUps[heart].LoadContent(content, "heart_16x16");
                 }
                 player = new Player(gameLevel.playerspawn, 3, gameLevel, new Rectangle(52 * 9, 0, 52, 72), gameAudio);
                 player.LoadContent(content, "Chara6");
@@ -196,23 +196,23 @@ namespace Tutorial1.Scripts
             Rectangle levelCollider = new Rectangle((int)nextLevel.position.X, (int)nextLevel.position.Y, 16, 16);
 
             //player collides with healthUp
-            for (int i = 0; i < healthUps.Count; i++)
+            for (int heart = 0; heart < healthUps.Count; heart++)
             {
-                if (playerCollider.Intersects(healthUps[i].GetCollider()) && healthUps[i].inUse == true)
+                if (playerCollider.Intersects(healthUps[heart].GetCollider()) && healthUps[heart].inUse == true)
                 {
                     gameAudio.PlaySFX(0.15f, 7);
-                    healthUps[i].IncreaseHealth(player);
-                    healthUps[i].inUse = false;
+                    healthUps[heart].IncreaseHealth(player);
+                    healthUps[heart].inUse = false;
                 }
             }
             //player colliders with coin
-            for (int i = 0; i < Coins.Count; i++)
+            for (int coin = 0; coin < Coins.Count; coin++)
             {
-                if (playerCollider.Intersects(Coins[i].GetCollider()) && Coins[i].inUse == true)
+                if (playerCollider.Intersects(Coins[coin].GetCollider()) && Coins[coin].inUse == true)
                 {
                     gameAudio.PlaySFX(0.15f, 5);
-                    Coins[i].IncreaseScore(player);
-                    Coins[i].inUse = false;
+                    Coins[coin].IncreaseScore(player);
+                    Coins[coin].inUse = false;
                 }
             }
 
@@ -296,11 +296,11 @@ namespace Tutorial1.Scripts
                 isShooting = true;
                 canShoot = false;
                 gameAudio.PlaySFX(0.15f, 4);
-                for (int i = 0; i < playerBullets.Count; i++)
+                for (int fire = 0; fire < playerBulletsRight.Count; fire++)
                 {
-                    if (playerBullets[i].GetInUse() == false)
+                    if (playerBulletsRight[fire].GetInUse() == false)
                     {
-                        playerBullets[i].SetInUse(new Vector2(player.GetPos().X + player.GetSpriteWidth(), player.GetPos().Y + (player.GetSpriteHeight() / 2)));
+                        playerBulletsRight[fire].SetInUse(new Vector2(player.GetPos().X + player.GetSpriteWidth(), player.GetPos().Y + (player.GetSpriteHeight() / 2)));
                         break;
                     }
                 }
@@ -309,34 +309,34 @@ namespace Tutorial1.Scripts
             {
                 canShoot = true;
             }
-            for (int i = 0; i < playerBullets.Count; i++)
+            for (int fire = 0; fire < playerBulletsRight.Count; fire++)
             {
-                if (playerBullets[i].GetInUse())
+                if (playerBulletsRight[fire].GetInUse())
                 {
-                    playerBullets[i].Update(gameLevel,false);
+                    playerBulletsRight[fire].Update(gameLevel,false);
                 }
             }
-            for (int i = 0; i < playerBullets.Count; i++)
+            for (int fire = 0; fire < playerBulletsRight.Count; fire++)
             {
-                for (int j = 0; j < enemyList.Count; j++)
-                    if (playerBullets[i].CollidesWith(enemyList[j]) && enemyList[j].inUse)
+                for (int orc = 0; orc < enemyList.Count; orc++)
+                    if (playerBulletsRight[fire].CollidesWith(enemyList[orc]) && enemyList[orc].inUse)
                     {
-                        playerBullets[i].ResetProjectile();
-                        enemyList[j].inUse = false;
+                        playerBulletsRight[fire].ResetProjectile();
+                        enemyList[orc].inUse = false;
                     }
                 for (int bat = 0; bat < bats.Count; bat++)
                 {
-                    if (playerBullets[i].CollidesWith(bats[bat]) && bats[bat].inUse)
+                    if (playerBulletsRight[fire].CollidesWith(bats[bat]) && bats[bat].inUse)
                     {
-                        playerBullets[i].ResetProjectile();
+                        playerBulletsRight[fire].ResetProjectile();
                         bats[bat].inUse = false;
                     }
                 }
                 for (int shooter = 0; shooter < projectileEnemies.Count; shooter++)
                 {
-                    if (playerBullets[i].CollidesWith(projectileEnemies[shooter]) && projectileEnemies[shooter].inUse)
+                    if (playerBulletsRight[fire].CollidesWith(projectileEnemies[shooter]) && projectileEnemies[shooter].inUse)
                     {
-                        playerBullets[i].ResetProjectile();
+                        playerBulletsRight[fire].ResetProjectile();
                         projectileEnemies[shooter].inUse = false;
                     }
                 }
@@ -350,11 +350,11 @@ namespace Tutorial1.Scripts
                 isShooting = true;
                 canShoot = false;
                 gameAudio.PlaySFX(0.15f, 4);
-                for (int i = 0; i < playerBullets.Count; i++)
+                for (int fire = 0; fire < playerBulletsLeft.Count; fire++)
                 {
-                    if (playerBullets2[i].GetInUse() == false)
+                    if (playerBulletsLeft[fire].GetInUse() == false)
                     {
-                        playerBullets2[i].SetInUse(new Vector2(player.GetPos().X + player.GetSpriteWidth(), player.GetPos().Y + (player.GetSpriteHeight() / 2)));
+                        playerBulletsLeft[fire].SetInUse(new Vector2(player.GetPos().X + player.GetSpriteWidth(), player.GetPos().Y + (player.GetSpriteHeight() / 2)));
                         break;
                     }
                 }
@@ -363,37 +363,37 @@ namespace Tutorial1.Scripts
             {
                 canShoot = true;
             }
-            for (int i = 0; i < playerBullets2.Count; i++)
+            for (int fire = 0; fire < playerBulletsLeft.Count; fire++)
             {
-                if (playerBullets2[i].GetInUse())
+                if (playerBulletsLeft[fire].GetInUse())
                 {
                     gameAudio.PlaySFX(0.15f, 4);
-                    playerBullets2[i].Update(gameLevel, true);
+                    playerBulletsLeft[fire].Update(gameLevel, true);
                 }
             }
-            for (int i = 0; i < playerBullets2.Count; i++)
+            for (int fire = 0; fire < playerBulletsLeft.Count; fire++)
             {
-                for (int j = 0; j < enemyList.Count; j++)
-                    if (playerBullets2[i].CollidesWith(enemyList[j]) && enemyList[j].inUse)
+                for (int orc = 0; orc < enemyList.Count; orc++)
+                    if (playerBulletsLeft[fire].CollidesWith(enemyList[orc]) && enemyList[orc].inUse)
                     {
-                        enemyList[j].inUse = false;
-                        playerBullets2[i].ResetProjectile();
-                        enemyList[i].currentPos = new Vector2(0, 0);
+                        enemyList[orc].inUse = false;
+                        playerBulletsLeft[fire].ResetProjectile();
+                        enemyList[orc].currentPos = new Vector2(0, 0);
                     }
                 for (int bat = 0; bat < bats.Count; bat++)
                 {
-                    if (playerBullets2[i].CollidesWith(bats[bat]))
+                    if (playerBulletsLeft[fire].CollidesWith(bats[bat]))
                     {
-                        playerBullets2[i].ResetProjectile();
+                        playerBulletsLeft[fire].ResetProjectile();
                         bats[bat].inUse = false;
                         bats[bat].currentPos = new Vector2(0, 0);
                     }
                 }
                 for (int shooter = 0; shooter < projectileEnemies.Count; shooter++)
                 {
-                    if (playerBullets2[i].CollidesWith(projectileEnemies[shooter]) && projectileEnemies[shooter].inUse)
+                    if (playerBulletsLeft[fire].CollidesWith(projectileEnemies[shooter]) && projectileEnemies[shooter].inUse)
                     {
-                        playerBullets2[i].ResetProjectile();
+                        playerBulletsLeft[fire].ResetProjectile();
                         projectileEnemies[shooter].inUse = false;
                         projectileEnemies[shooter].currentPos = new Vector2(0, 0);
                     }
@@ -403,106 +403,106 @@ namespace Tutorial1.Scripts
 
             // Enemy Fire
             int num = Random.Shared.Next(0, 999);
-            for (int i = 0; i < projectileEnemies.Count; i++)
-                if (projectileEnemies[i].GetPos().X > player.GetPos().X && projectileEnemies[i].inUse)
+            for (int shooter = 0; shooter < projectileEnemies.Count; shooter++)
+                if (projectileEnemies[shooter].GetPos().X > player.GetPos().X && projectileEnemies[shooter].inUse)
                 {
                     if (num > 992)
                     {
-                        for (int j = 0; j < enemyBullets.Count; j++)
+                        for (int arrow = 0; arrow < enemyBullets.Count; arrow++)
                         {
-                            if (enemyBullets[j].GetInUse() == false)
+                            if (enemyBullets[arrow].GetInUse() == false)
                             {
-                                enemyBullets[i].SetInUse(new Vector2(projectileEnemies[i].GetPos().X + projectileEnemies[i].GetSpriteWidth(), projectileEnemies[i].GetPos().Y + (projectileEnemies[i].GetSpriteHeight() / 2)));
+                                enemyBullets[arrow].SetInUse(new Vector2(projectileEnemies[shooter].GetPos().X + projectileEnemies[shooter].GetSpriteWidth(), projectileEnemies[shooter].GetPos().Y + (projectileEnemies[shooter].GetSpriteHeight() / 2)));
                                 break;
                             }
                         }
                     }
-                    for (int j = 0; j < enemyBullets.Count; j++)
+                    for (int arrow = 0; arrow < enemyBullets.Count; arrow++)
                     {
-                        if (enemyBullets[j].GetInUse() == true)
+                        if (enemyBullets[arrow].GetInUse() == true)
                         {
-                            enemyBullets[j].Update(gameLevel, true);
+                            enemyBullets[arrow].Update(gameLevel, true);
                         }
                     }
 
                 }
-            for (int i = 0; i < enemyBullets.Count; i++)
+            for (int arrow = 0; arrow < enemyBullets.Count; arrow++)
             {
-                if (enemyBullets[i].CollidesWith(player))
+                if (enemyBullets[arrow].CollidesWith(player))
                 {
-                    enemyBullets[i].ResetProjectile();
+                    enemyBullets[arrow].ResetProjectile();
                     player.ReduceLife();
                     gameAudio.PlaySFX(0.15f, 6);
                 }
             }
 
                 //Bats chase player
-                for (int i = 0; i < bats.Count; i++)
+                for (int bat = 0; bat < bats.Count; bat++)
             {
-                if (bats[i].inUse == true)
+                if (bats[bat].inUse == true)
                 {
-                    bats[i].Chase(player);
-                    bats[i].SetAnimationState(E_ANIMATIONS.BAT);
-                    bats[i].SetCurrentFrame(delta);
+                    bats[bat].Chase(player);
+                    bats[bat].SetAnimationState(E_ANIMATIONS.BAT);
+                    bats[bat].SetCurrentFrame(delta);
                 }
             }
 
             // Enemy movement
-            for (int i = 0; i < enemyList.Count; i++)
-                if (enemyList[i].inUse == true)
+            for (int orc = 0; orc < enemyList.Count; orc++)
+                if (enemyList[orc].inUse == true)
                 {
-                    if (enemyList[i].direction == 0)
+                    if (enemyList[orc].direction == 0)
                     {
-                        enemyList[i].SetAnimationState(E_ANIMATIONS.LEFT);
-                        enemyList[i].SetCurrentFrame(delta);
-                        enemyList[i].Left(0,2);
+                        enemyList[orc].SetAnimationState(E_ANIMATIONS.LEFT);
+                        enemyList[orc].SetCurrentFrame(delta);
+                        enemyList[orc].Left(0,2);
                     }
-                    if (enemyList[i].direction == 1)
+                    if (enemyList[orc].direction == 1)
                     {
-                        enemyList[i].SetAnimationState(E_ANIMATIONS.RIGHT);
-                        enemyList[i].SetCurrentFrame(delta);
-                        enemyList[i].Right(0,2);
+                        enemyList[orc].SetAnimationState(E_ANIMATIONS.RIGHT);
+                        enemyList[orc].SetCurrentFrame(delta);
+                        enemyList[orc].Right(0,2);
                     }
-                    if (!enemyList[i].isOnfloor())
+                    if (!enemyList[orc].isOnfloor())
                     {
-                        enemyList[i].ChangeDirection();
+                        enemyList[orc].ChangeDirection();
                     }
                 }
             // Projectile Enemy Movement
-            for (int i = 0; i < projectileEnemies.Count; i++)
-                if (projectileEnemies[i].inUse == true)
+            for (int shooter = 0; shooter < projectileEnemies.Count; shooter++)
+                if (projectileEnemies[shooter].inUse == true)
                 {
-                    if (projectileEnemies[i].direction == 0)
+                    if (projectileEnemies[shooter].direction == 0)
                     {
-                        projectileEnemies[i].SetAnimationState(E_ANIMATIONS.LEFT);
-                        projectileEnemies[i].SetCurrentFrame(delta);
-                        projectileEnemies[i].Left(0, 2);
+                        projectileEnemies[shooter].SetAnimationState(E_ANIMATIONS.LEFT);
+                        projectileEnemies[shooter].SetCurrentFrame(delta);
+                        projectileEnemies[shooter].Left(0, 2);
                     }
-                    if (projectileEnemies[i].direction == 1)
+                    if (projectileEnemies[shooter].direction == 1)
                     {
-                        projectileEnemies[i].SetAnimationState(E_ANIMATIONS.RIGHT);
-                        projectileEnemies[i].SetCurrentFrame(delta);
-                        projectileEnemies[i].Right(0, 2);
+                        projectileEnemies[shooter].SetAnimationState(E_ANIMATIONS.RIGHT);
+                        projectileEnemies[shooter].SetCurrentFrame(delta);
+                        projectileEnemies[shooter].Right(0, 2);
                     }
-                    if (!projectileEnemies[i].isOnfloor())
+                    if (!projectileEnemies[shooter].isOnfloor())
                     {
-                        projectileEnemies[i].ChangeDirection();
+                        projectileEnemies[shooter].ChangeDirection();
                     }
                 }
 
 
             // Collision Dectection + response
 
-            for (int i = 0; i < enemyList.Count; i++)
+            for (int orc = 0; orc < enemyList.Count; orc++)
                     for (int bat = 0; bat < bats.Count; bat++)
                         for (int shooter = 0; shooter < projectileEnemies.Count; shooter++)
                     {
-                        if (enemyList[i].CollidesWith(player) == true && enemyList[i].inUse || bats[bat].CollidesWith(player) && bats[bat].inUse || projectileEnemies[shooter].CollidesWith(player) && projectileEnemies[shooter].inUse)
+                        if (enemyList[orc].CollidesWith(player) == true && enemyList[orc].inUse || bats[bat].CollidesWith(player) && bats[bat].inUse || projectileEnemies[shooter].CollidesWith(player) && projectileEnemies[shooter].inUse)
                         {
                             player.ReduceLife();
                             gameAudio.PlaySFX(0.15f, 6);
                             player.ResetPos();
-                            enemyList[i].ResetPos();
+                            enemyList[orc].ResetPos();
                             bats[bat].ResetPos();
                             projectileEnemies[shooter].ResetPos();
 
@@ -532,27 +532,28 @@ namespace Tutorial1.Scripts
             player.ResetLives();
             player.ResetPos();
             player.ResetScore();
-            for (int i = 0; i < enemyList.Count; i++)
+            for (int orc = 0; orc < enemyList.Count; orc++)
             {
-                enemyList[i].ResetPos();
+                enemyList[orc].ResetPos();
             }
-            for (int i = 0; i < bats.Count; i++)
+            for (int bat = 0; bat < bats.Count; bat++)
             {
-                bats[i].ResetPos();
+                bats[bat].ResetPos();
             }
-            for (int i = 0; i < projectileEnemies.Count; i++)
+            for (int shooter = 0; shooter < projectileEnemies.Count; shooter++)
             {
-                projectileEnemies[i].ResetPos();
+                projectileEnemies[shooter].ResetPos();
+            }
+            for (int heart = 0; heart < healthUps.Count; heart++)
+            {
+                healthUps[heart].ResetHeathUps();
+            }
+            for (int coin = 0; coin < Coins.Count; coin++)
+            {
+                Coins[coin].ResetScorePickups();
             }
             gameLevel.ResetLevel();
-            for (int i = 0; i < healthUps.Count; i++)
-            {
-                healthUps[i].ResetHeathUps();
-            }
-            for (int i = 0; i < Coins.Count; i++)
-            {
-                Coins[i].ResetScorePickups();
-            }
+
             renderTarget = new RenderTarget2D(graphicsDevice, (int)gameLevel.GetLevelSize().X, (int)gameLevel.GetLevelSize().Y);
 
         }
@@ -564,76 +565,76 @@ namespace Tutorial1.Scripts
             Rectangle playerFrame = new Rectangle(0, 0, 52, 72);
             Rectangle collectableFrame = new Rectangle(0, 0, 16, 16);
             spritebatch.Begin();
-            for (int i = 0; i < 7; i++)
-                for (int background = 0; background < 6; background++)
+            for (int background = 0; background < 7; background++)
+                for (int backgroundTex = 0; backgroundTex < 6; backgroundTex++)
             {
-                spritebatch.Draw(backgrounds[background], new Vector2((backgrounds[background].Width * i) + currentPos.X *0.1f, 120), Color.White);
+                spritebatch.Draw(backgrounds[backgroundTex], new Vector2((backgrounds[backgroundTex].Width * background) + currentPos.X *0.1f, 120), Color.White);
 
             }
 
             gameLevel.Draw(spritebatch);
             player.Draw(spritebatch);
 
-            for (int i = 0; i < enemyList.Count; i++)
+            for (int orc = 0; orc < enemyList.Count; orc++)
             {
-                if (enemyList[i].inUse == true)
+                if (enemyList[orc].inUse == true)
                 {
-                    enemyList[i].Draw(spritebatch);
+                    enemyList[orc].Draw(spritebatch);
                 }
             }
-            for (int i = 0; i < bats.Count; i++)
+            for (int bat = 0; bat < bats.Count; bat++)
             {
-                if (bats[i].inUse == true)
+                if (bats[bat].inUse == true)
                 {
-                    bats[i].Draw(spritebatch);
+                    bats[bat].Draw(spritebatch);
                 }
             }
-            for (int i = 0; i < projectileEnemies.Count; i++)
+            for (int shooter = 0; shooter < projectileEnemies.Count; shooter++)
             {
-                if (projectileEnemies[i].inUse == true)
+                if (projectileEnemies[shooter].inUse == true)
                 {
-                    projectileEnemies[i].Draw(spritebatch);
+                    projectileEnemies[shooter].Draw(spritebatch);
                 }
             }
-            for (int i = 0; i < playerBullets.Count; i++)
+            for (int fire = 0; fire < playerBulletsRight.Count; fire++)
             {
-                if (playerBullets[i].GetInUse() == true)
+                if (playerBulletsRight[fire].GetInUse() == true)
                 {
-                    playerBullets[i].Draw(spritebatch);
+                    playerBulletsRight[fire].Draw(spritebatch);
                 }
             }
-            for (int i = 0; i < playerBullets2.Count; i++)
+            for (int fire = 0; fire < playerBulletsLeft.Count; fire++)
             {
-                if (playerBullets2[i].GetInUse() == true)
+                if (playerBulletsLeft[fire].GetInUse() == true)
                 {
-                    playerBullets2[i].Draw(spritebatch);
+                    playerBulletsLeft[fire].Draw(spritebatch);
                 }
             }
-            for (int i = 0; i < enemyBullets.Count; i++)
+            for (int arrow = 0; arrow < enemyBullets.Count; arrow++)
             {
-                if (enemyBullets[i].GetInUse() == true)
+                if (enemyBullets[arrow].GetInUse() == true)
                 {
-                    enemyBullets[i].Draw(spritebatch);
+                    enemyBullets[arrow].Draw(spritebatch);
                 }
             }
             nextLevel.Draw(spritebatch, collectableFrame);
-            for (int i = 0; i < 7;i++)
+            for (int images = 0; images < 7; images++)
             {
-                spritebatch.Draw(foreground, new Vector2((foreground.Width * i) + currentPos.X * 0.1f,120), Color.White);
+                spritebatch.Draw(foreground, new Vector2((foreground.Width * images) + currentPos.X * 0.1f,120), Color.White);
             }
 
-            for (int i = 0; i <healthUps.Count; i++)
+            for (int heart = 0; heart < healthUps.Count; heart++)
             {
-                if (healthUps[i].inUse == true)
+                if (healthUps[heart].inUse == true)
                 {
-                    healthUps[i].Draw(spritebatch, collectableFrame);
+                    healthUps[heart].Draw(spritebatch, collectableFrame);
                 }
             }
-            for (int i = 0; i < Coins.Count; i++)
+            for (int coin = 0; coin < Coins.Count; coin++)
             {
-                if (Coins[i].inUse == true)
+                if (Coins[coin].inUse == true)
                 {
-                    Coins[i].Draw(spritebatch, collectableFrame);
+                    Coins[coin].Draw(spritebatch, collectableFrame);
                 }
             }
             spritebatch.End();
