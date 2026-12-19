@@ -670,6 +670,7 @@ namespace Tutorial1.Scripts
             gameHud.DrawString(spriteBatch, new Vector2((graphics.PreferredBackBufferWidth / 2) - 512, 0), Color.Blue);
             gameHud.SetMessage("Lives: ");
             gameHud.DrawString(spriteBatch, new Vector2(20, 0), Color.Blue);
+            for (int life = 0; life < 3; life++)
             gameHud.DrawLives(spriteBatch, new Vector2(0, 10), player.GetLives());
             gameHud.SetMessage("Score: " + GetScore());
             gameHud.DrawString(spriteBatch, new Vector2(graphics.PreferredBackBufferWidth - 400, 0), Color.Blue);

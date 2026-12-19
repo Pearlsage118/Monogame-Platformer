@@ -48,10 +48,12 @@ namespace Tutorial1.Scripts
         }
         public void DrawLives(SpriteBatch sprite, Vector2 position, int playerLives)
         {
-            for (int life = 0; life < Player.self.currentLives; life++)
+            for (int life = 0; life < playerLives; life++)
             {
-                sprite.Draw(livesIcon, new Vector2(position.X + userInterfaceFont.MeasureString(HUDMessage).X + playerLives * livesIcon.Width, position.Y),
-                new Rectangle(0, 0, livesIcon.Width, livesIcon.Height), Color.White);
+                float xOffset = userInterfaceFont.MeasureString(HUDMessage).X + (life * livesIcon.Width * 1.5f);
+
+                sprite.Draw(livesIcon, new Vector2(position.X + xOffset, position.Y),
+                    new Rectangle (0,0, livesIcon.Width, livesIcon.Height), Color.White);
             }
         }
         public void DrawStartButton(SpriteBatch sprite)
