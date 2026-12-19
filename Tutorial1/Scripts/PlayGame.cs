@@ -133,7 +133,7 @@ namespace Tutorial1.Scripts
             for (int coin = 0; coin < gameLevel.coinPickUps.Count; coin++)
             {
                 Coins.Add(new Score(gameLevel.coinPickUps[coin], gameLevel, new Rectangle(0, 0, 16, 16)));
-                Coins[coin].LoadContent(content, "coin");
+                Coins[coin].LoadContent(content, "CoinSheet");
             }
             for (int heart = 0; heart < gameLevel.healthPickUps.Count; heart++)
             {
@@ -175,6 +175,14 @@ namespace Tutorial1.Scripts
                     shotTimer = shotTimerLimit;
                 }
             }
+            for (int i = 0; i < Coins.Count; i++)
+            {
+                Coins[i].SetAnimationState(E_CollectableAnim.IDLE);
+                Coins[i].SetCurrentFrame(delta);
+            }
+
+
+
             //audio
             if (!isPlaying)
             {
@@ -618,14 +626,14 @@ namespace Tutorial1.Scripts
             {
                 if (healthUps[heart].inUse == true)
                 {
-                    healthUps[heart].Draw(spritebatch, collectableFrame);
+                    healthUps[heart].Draw(spritebatch);
                 }
             }
             for (int coin = 0; coin < Coins.Count; coin++)
             {
                 if (Coins[coin].inUse == true)
                 {
-                    Coins[coin].Draw(spritebatch, collectableFrame);
+                    Coins[coin].Draw(spritebatch);
                 }
             }
             spritebatch.End();

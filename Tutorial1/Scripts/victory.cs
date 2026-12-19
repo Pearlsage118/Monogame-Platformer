@@ -11,7 +11,6 @@ namespace Tutorial1.Scripts
     {
         private Audio gameAudio;
         private bool isPlaying;
-        public Player player;
         public Victory(ContentManager cm, Audio GA)
         {
             gameAudio = GA;
