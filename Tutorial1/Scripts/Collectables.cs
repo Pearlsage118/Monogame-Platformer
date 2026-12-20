@@ -75,7 +75,6 @@ namespace Tutorial1.Scripts
                     break;
             }
         }
-        //spriteBatch.Draw(entitySprite, startPos, sourceRectangle, Color.White);
 
 
         public Vector2 GetPos() => startPos;

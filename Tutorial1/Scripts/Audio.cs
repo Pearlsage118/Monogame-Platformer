@@ -18,7 +18,6 @@ namespace Tutorial1.Scripts
         }
         public void LoadContent(ContentManager content)
         {
-            // LoadContent(cm)
             List<SoundEffect> sfx = new List<SoundEffect>();
             effectInstances = new List<SoundEffectInstance>();
             sfx.Add(content.Load<SoundEffect>(@"footstep_concrete_003"));
@@ -30,11 +29,11 @@ namespace Tutorial1.Scripts
             sfx.Add(content.Load<SoundEffect>(@"LoseLife"));
             sfx.Add(content.Load<SoundEffect>(@"Health"));
 
-            for (int sfxnum= 0; sfxnum< sfx.Count; sfxnum++)
+            for (int sfxnum = 0; sfxnum < sfx.Count; sfxnum++)
             {
                 effectInstances.Add(sfx[sfxnum].CreateInstance());
             }
-            
+
             songs = new List<Song>();
             Song gameSong = content.Load<Song>("Farm Frolics");
             songs.Add(gameSong);

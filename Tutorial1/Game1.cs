@@ -45,7 +45,7 @@ namespace Tutorial1
                 Exit();
             // TODO: Add your update logic here
 
-            _sceneManager.Update(this, gameTime, GraphicsDevice,_graphics,Content);
+            _sceneManager.Update(this, gameTime, GraphicsDevice, _graphics, Content);
             base.Update(gameTime);
         }
 

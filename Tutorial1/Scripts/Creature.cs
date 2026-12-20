@@ -88,7 +88,7 @@ namespace Tutorial1.Scripts
             {
                 currentPos.Y = targetY;
             }
-            
+
         }
         public void Left(float vol, int index)
         {
@@ -96,9 +96,9 @@ namespace Tutorial1.Scripts
             // check top and bottom left corners for collision
             if (!levelRef.IsWall(targetX, currentPos.Y) && !levelRef.IsWall(targetX, currentPos.Y + boundsFrame.Height - 1))
             {
-                if(!isJumping)
+                if (!isJumping)
                 {
-                    gameAudio.PlaySFX(vol,index);
+                    gameAudio.PlaySFX(vol, index);
                 }
                 currentPos.X = targetX;
                 CanScroll = true;
@@ -141,9 +141,9 @@ namespace Tutorial1.Scripts
 
         public void SetisJumping()
         {
-           bool OnFloor = levelRef.IsWall(currentPos.X, currentPos.Y + boundsFrame.Height) || levelRef.IsWall(currentPos.X + boundsFrame.Width - 1, currentPos.Y + boundsFrame.Height);
-           bool OnPlatform = levelRef.IsPlatform(currentPos.X, currentPos.Y + boundsFrame.Height) || levelRef.IsPlatform(currentPos.X + boundsFrame.Width - 1, currentPos.Y + boundsFrame.Height);
-           bool SameRow = levelRef.IsInSameRow(currentPos.X, currentPos.Y + boundsFrame.Height) || levelRef.IsInSameRow(currentPos.X + boundsFrame.Width - 1, currentPos.Y + boundsFrame.Height);
+            bool OnFloor = levelRef.IsWall(currentPos.X, currentPos.Y + boundsFrame.Height) || levelRef.IsWall(currentPos.X + boundsFrame.Width - 1, currentPos.Y + boundsFrame.Height);
+            bool OnPlatform = levelRef.IsPlatform(currentPos.X, currentPos.Y + boundsFrame.Height) || levelRef.IsPlatform(currentPos.X + boundsFrame.Width - 1, currentPos.Y + boundsFrame.Height);
+            bool SameRow = levelRef.IsInSameRow(currentPos.X, currentPos.Y + boundsFrame.Height) || levelRef.IsInSameRow(currentPos.X + boundsFrame.Width - 1, currentPos.Y + boundsFrame.Height);
             if (OnFloor || OnPlatform && !SameRow)
             {
                 gameAudio.PlaySFX(0.25f, 1);
@@ -202,19 +202,19 @@ namespace Tutorial1.Scripts
         public void SetCurrentFrame(double delta)
         {
             currentFrameTime += delta;
-            if(currentFrameTime>=frameTimeLimit)
+            if (currentFrameTime >= frameTimeLimit)
             {
                 frameIndex++;
-                if(frameIndex == 3)
+                if (frameIndex == 3)
                     frameIndex = 0;
                 currentFrameTime = 0;
             }
         }
-        
+
 
         public bool CollidesWith(Creature creature)
         {
-            if (currentPos.X <= creature.currentPos.X + creature.boundsFrame.Width && 
+            if (currentPos.X <= creature.currentPos.X + creature.boundsFrame.Width &&
                 currentPos.X + boundsFrame.Width >= creature.currentPos.X &&
                 currentPos.Y <= creature.currentPos.Y + creature.boundsFrame.Height &&
                 currentPos.Y + boundsFrame.Height >= creature.currentPos.Y)
@@ -230,7 +230,7 @@ namespace Tutorial1.Scripts
             switch (currentAnimationState)
             {
                 case E_ANIMATIONS.LEFT:
-                    spriteBatch.Draw(entitySprite, currentPos, new Rectangle(boundsFrame.X + frameIndex * boundsFrame.Width,boundsFrame.Y + boundsFrame.Height, boundsFrame.Width,boundsFrame.Height), Color.White);
+                    spriteBatch.Draw(entitySprite, currentPos, new Rectangle(boundsFrame.X + frameIndex * boundsFrame.Width, boundsFrame.Y + boundsFrame.Height, boundsFrame.Width, boundsFrame.Height), Color.White);
                     break;
                 case E_ANIMATIONS.RIGHT:
                     spriteBatch.Draw(entitySprite, currentPos, new Rectangle(boundsFrame.X + frameIndex * boundsFrame.Width, boundsFrame.Y + boundsFrame.Height * 2, boundsFrame.Width, boundsFrame.Height), Color.White);

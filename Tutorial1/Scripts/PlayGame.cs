@@ -665,7 +665,6 @@ namespace Tutorial1.Scripts
                     enemyBullets[arrow].Draw(spritebatch);
                 }
             }
-           // nextLevel.Draw(spritebatch, collectableFrame);
             for (int images = 0; images < 7; images++)
             {
                 spritebatch.Draw(foreground, new Vector2((foreground.Width * images) + currentPos.X * 0.1f, 120), Color.White);
@@ -720,7 +719,7 @@ namespace Tutorial1.Scripts
             gameHud.SetMessage("Lives: ");
             gameHud.DrawString(spriteBatch, new Vector2(20, 0), Color.Blue);
             for (int life = 0; life < 3; life++)
-            gameHud.DrawLives(spriteBatch, new Vector2(20, 10), player.GetLives());
+                gameHud.DrawLives(spriteBatch, new Vector2(20, 10), player.GetLives());
             gameHud.SetMessage("Score: " + GetScore());
             gameHud.DrawString(spriteBatch, new Vector2(graphics.PreferredBackBufferWidth - 400, 0), Color.Blue);
             spriteBatch.End();

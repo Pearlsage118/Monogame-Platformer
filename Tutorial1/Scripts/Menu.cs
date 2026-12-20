@@ -32,12 +32,12 @@ namespace Tutorial1.Scripts
 
             return E_GameStates.MENU;
 
-            
+
         }
         public void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch, HUD gameHud, GraphicsDeviceManager graphics)
         {
             // Menu screen will be Dark Slate Gray
-            graphicsDevice.Clear(Color.DarkSlateGray);;
+            graphicsDevice.Clear(Color.DarkSlateGray); ;
             spriteBatch.Begin();
             gameHud.SetMessage("PLATFORMER GAME");
             gameHud.DrawString(spriteBatch, new Vector2((graphics.PreferredBackBufferWidth / 2 - 150), (graphics.PreferredBackBufferHeight / 2 - 150)), Color.White);
@@ -45,7 +45,7 @@ namespace Tutorial1.Scripts
             gameHud.DrawString(spriteBatch, new Vector2((graphics.PreferredBackBufferWidth / 2 - 175), (graphics.PreferredBackBufferHeight / 2 - 100)), Color.White);
             gameHud.DrawStartButton(spriteBatch);
             spriteBatch.End();
-        }   
+        }
     }
 }
 

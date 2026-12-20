@@ -14,7 +14,7 @@ namespace Tutorial1.Scripts
 
         }
 
-          public void IncreaseScore(Player player)
+        public void IncreaseScore(Player player)
         {
             playerRef = player;
             if (inUse)

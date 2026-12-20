@@ -42,7 +42,7 @@ namespace Tutorial1.Scripts
             float targetXLeft = currentPos.X - speed;
             if (EnemyFiring)
             {
-                if(!currentLevel.IsWall(targetXLeft, currentPos.Y) && !currentLevel.IsWall(targetXLeft, currentPos.Y + projectileTex[0].Height - 1))
+                if (!currentLevel.IsWall(targetXLeft, currentPos.Y) && !currentLevel.IsWall(targetXLeft, currentPos.Y + projectileTex[0].Height - 1))
                 {
                     currentPos.X = targetXLeft;
                 }
@@ -74,13 +74,13 @@ namespace Tutorial1.Scripts
 
         public bool CollidesWith(Creature creature)
         {
-                    Rectangle projectileRect = new Rectangle((int)currentPos.X, (int)currentPos.Y, projectileTex[0].Width, projectileTex[0].Height);
-                    Rectangle creatureRect = new Rectangle((int)creature.currentPos.X, (int)creature.currentPos.Y, 52, 72);
-                 if (creatureRect.Intersects(projectileRect))
-                {
-                    inUse = false;
-                }
-                return projectileRect.Intersects(creatureRect);
+            Rectangle projectileRect = new Rectangle((int)currentPos.X, (int)currentPos.Y, projectileTex[0].Width, projectileTex[0].Height);
+            Rectangle creatureRect = new Rectangle((int)creature.currentPos.X, (int)creature.currentPos.Y, 52, 72);
+            if (creatureRect.Intersects(projectileRect))
+            {
+                inUse = false;
+            }
+            return projectileRect.Intersects(creatureRect);
         }
         public bool CollidesWithProjectile(Projectile proj)
         {

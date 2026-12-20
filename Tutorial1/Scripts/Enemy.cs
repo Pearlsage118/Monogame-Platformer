@@ -21,7 +21,7 @@ namespace Tutorial1.Scripts
 
         // Chase logic
         public void Chase(Player targetPlayer)
-        { 
+        {
             Vector2 playerPos = targetPlayer.GetPos();
             // Horizontal tracking alignment check
             if (inUse)

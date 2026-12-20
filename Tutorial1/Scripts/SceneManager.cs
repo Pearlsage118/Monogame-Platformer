@@ -34,17 +34,17 @@ namespace Tutorial1.Scripts
             contentManager = cm;
             gameAudio = new Audio(contentManager);
             currentSceneState = E_GameStates.MENU;
-            playScene = new PlayGame(contentManager,gameAudio);
-            gameOverScene = new GameOver(3.0,contentManager,gameAudio);
+            playScene = new PlayGame(contentManager, gameAudio);
+            gameOverScene = new GameOver(3.0, contentManager, gameAudio);
             victoryScene = new Victory(contentManager, gameAudio);
             HUD = new HUD();
         }
 
         public void LoadContent(GraphicsDeviceManager graphics, GraphicsDevice graphicsDevice)
         {
-            playScene.LoadContent(contentManager,graphics, graphicsDevice);
+            playScene.LoadContent(contentManager, graphics, graphicsDevice);
 
-            menuScene = new Menu(new Vector2(graphics.PreferredBackBufferWidth,graphics.PreferredBackBufferHeight),contentManager,gameAudio);
+            menuScene = new Menu(new Vector2(graphics.PreferredBackBufferWidth, graphics.PreferredBackBufferHeight), contentManager, gameAudio);
             HUD.LoadContent(contentManager, graphics);
         }
 
@@ -53,9 +53,9 @@ namespace Tutorial1.Scripts
         {
             currentSceneState = nextState;
         }
-        public void Update(Game1 game, GameTime gameTime, GraphicsDevice graphicsDevice, GraphicsDeviceManager graphics,ContentManager content)
+        public void Update(Game1 game, GameTime gameTime, GraphicsDevice graphicsDevice, GraphicsDeviceManager graphics, ContentManager content)
         {
-            HUD.Update(this, graphicsDevice,content,graphics);
+            HUD.Update(this, graphicsDevice, content, graphics);
             double deltaTime = gameTime.ElapsedGameTime.TotalSeconds;
             //Update the active scene and check for state transitions
             switch (currentSceneState)
@@ -67,7 +67,7 @@ namespace Tutorial1.Scripts
 
 
                 case E_GameStates.GAME:
-                    SwitchState(playScene.Update(game,graphicsDevice,graphics,gameTime,content));
+                    SwitchState(playScene.Update(game, graphicsDevice, graphics, gameTime, content));
                     break;
 
 
@@ -95,7 +95,7 @@ namespace Tutorial1.Scripts
                     playScene.Draw(graphicsDevice, spriteBatch, HUD, graphics);
                     break;
                 case E_GameStates.GAME_OVER:
-                    gameOverScene.Draw(graphicsDevice,spriteBatch, HUD, graphics);
+                    gameOverScene.Draw(graphicsDevice, spriteBatch, HUD, graphics);
                     break;
                 case E_GameStates.VICTORY:
                     victoryScene.Draw(graphicsDevice, spriteBatch, HUD, graphics);
