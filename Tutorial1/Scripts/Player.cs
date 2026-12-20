@@ -19,6 +19,12 @@ namespace Tutorial1.Scripts
             initialLives = startingLives;
             score = 0;
         }
+
+        public void increaseScore()
+        {
+            self.score += 100;
+        }
+
         public int GetLives() => currentLives;
         public void ReduceLife()
         {

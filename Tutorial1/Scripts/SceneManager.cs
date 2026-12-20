@@ -55,7 +55,7 @@ namespace Tutorial1.Scripts
         }
         public void Update(Game1 game, GameTime gameTime, GraphicsDevice graphicsDevice, GraphicsDeviceManager graphics,ContentManager content)
         {
-            HUD.Update(this, graphicsDevice);
+            HUD.Update(this, graphicsDevice,content,graphics);
             double deltaTime = gameTime.ElapsedGameTime.TotalSeconds;
             //Update the active scene and check for state transitions
             switch (currentSceneState)

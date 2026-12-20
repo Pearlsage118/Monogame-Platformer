@@ -9,6 +9,7 @@ using System.ComponentModel.Design;
 using System.Diagnostics.Metrics;
 using System.Net.Mime;
 using System.Reflection;
+using System.Reflection.Metadata;
 using System.Security.Cryptography.X509Certificates;
 using Tutorial1.Scripts;
 
@@ -137,7 +138,7 @@ namespace Tutorial1.Scripts
             }
             player = new Player(gameLevel.playerspawn, 3, gameLevel, new Rectangle(52 * 9, 0, 52, 72), gameAudio);
             nextLevel = new LevelSwap(gameLevel.nextLevelSpawnPoint, gameLevel, new Rectangle(0, 0, 16, 16));
-            nextLevel.LoadContent(content, "nextlevel");
+            nextLevel.LoadContent(content, "EndFlag");
             player.LoadContent(content, "Chara6");
 
             //background assests
@@ -158,6 +159,21 @@ namespace Tutorial1.Scripts
             return gameLevel.GetLevelNumber();
         }
 
+        //Clear all lists
+        public void ClearAll(ContentManager content, GraphicsDevice graphicsDevice, GraphicsDeviceManager graphics)
+        {
+            gameLevel.NextLevel();
+            Coins.Clear();
+            healthUps.Clear();
+            playerBulletsLeft.Clear();
+            playerBulletsRight.Clear();
+            enemyBullets.Clear();
+            enemyList.Clear();
+            bats.Clear();
+            projectileEnemies.Clear();
+            player.currentPos = gameLevel.playerspawn;
+            nextLevel.position = gameLevel.nextLevelSpawnPoint;
+        }
 
         public E_GameStates Update(Game1 game, GraphicsDevice graphicsDevice, GraphicsDeviceManager graphics, GameTime gameTime, ContentManager content)
         {
@@ -179,19 +195,11 @@ namespace Tutorial1.Scripts
                 Coins[i].SetCurrentFrame(delta);
             }
 
-
-
             //audio
             if (!isPlaying)
             {
                 gameAudio.PlaySong(1, true);
                 isPlaying = true;
-            }
-            //Gameover reset button
-            if (Button.self.restart)
-            {
-                ResetAll(graphicsDevice);
-                Button.self.restart = false;
             }
 
             //PLAYER COLLIDER
@@ -229,18 +237,11 @@ namespace Tutorial1.Scripts
             {
                 if (gameLevel.GetLevelNumber() == 1)
                 {
-                    gameLevel.NextLevel();
-                    Coins.Clear();
-                    healthUps.Clear();
-                    playerBulletsLeft.Clear();
-                    playerBulletsRight.Clear();
-                    enemyBullets.Clear();
-                    enemyList.Clear();
-                    bats.Clear();
-                    projectileEnemies.Clear();
+                    ClearAll(content, graphicsDevice, graphics);
+                    gameLevel.ClearSpawnPoints();
+                    gameLevel.SetSpawnPoints();
                     nextLevel.LoadLevelEntities(content, graphicsDevice, graphics);
-                    player.currentPos = gameLevel.playerspawn;
-                    nextLevel.position = gameLevel.nextLevelSpawnPoint;
+
                 }
                 else
                 {
@@ -349,9 +350,9 @@ namespace Tutorial1.Scripts
                     if (playerBulletsRight[fire].CollidesWith(bats[bat]) && bats[bat].inUse)
                     {
                         playerBulletsRight[fire].ResetProjectile();
-                        bats[bat].inUse = false;
-                        player.score += 100;
                         bats[bat].currentPos = new Vector2(0, 0);
+                        bats[bat].inUse = false;
+
                     }
                 }
                 for (int shooter = 0; shooter < projectileEnemies.Count; shooter++)
@@ -367,11 +368,11 @@ namespace Tutorial1.Scripts
                 }
                 for (int arrow = 0; arrow < enemyBullets.Count; arrow++)
                 {
-                    if (playerBulletsLeft[fire].CollidesWith(projectileEnemies[arrow]) && projectileEnemies[arrow].inUse)
+                    if (playerBulletsRight[fire].CollidesWithProjectile(enemyBullets[arrow]) && enemyBullets[arrow].GetInUse() == true)
                     {
-                        playerBulletsLeft[fire].ResetProjectile();
+                        playerBulletsRight[fire].ResetProjectile();
                         projectileEnemies[arrow].inUse = false;
-                        playerBulletsLeft[arrow].ResetProjectile();
+                        playerBulletsRight[arrow].ResetProjectile();
 
                     }
                 }
@@ -421,7 +422,6 @@ namespace Tutorial1.Scripts
                     {
                         playerBulletsLeft[fire].ResetProjectile();
                         bats[bat].inUse = false;
-                        player.score += 100;
                         bats[bat].currentPos = new Vector2(0, 0);
                     }
                 }
@@ -438,7 +438,7 @@ namespace Tutorial1.Scripts
                 }
                 for (int arrow = 0; arrow < enemyBullets.Count; arrow++)
                 {
-                    if (playerBulletsLeft[fire].CollidesWith(projectileEnemies[arrow]) && projectileEnemies[arrow].inUse)
+                    if (playerBulletsLeft[fire].CollidesWithProjectile(enemyBullets[arrow]) && enemyBullets[arrow].GetInUse() == true)
                     {
                         playerBulletsLeft[fire].ResetProjectile();
                         projectileEnemies[arrow].inUse = false;
@@ -511,7 +511,7 @@ namespace Tutorial1.Scripts
                         enemyList[orc].SetCurrentFrame(delta);
                         enemyList[orc].Right(0, 2);
                     }
-                    if (!enemyList[orc].isOnfloor())
+                    if (!enemyList[orc].isEnemyOnFloor())
                     {
                         enemyList[orc].ChangeDirection();
                     }
@@ -532,7 +532,7 @@ namespace Tutorial1.Scripts
                         projectileEnemies[shooter].SetCurrentFrame(delta);
                         projectileEnemies[shooter].Right(0, 2);
                     }
-                    if (!projectileEnemies[shooter].isOnfloor())
+                    if (!projectileEnemies[shooter].isEnemyOnFloor())
                     {
                         projectileEnemies[shooter].ChangeDirection();
                     }
@@ -603,10 +603,7 @@ namespace Tutorial1.Scripts
             {
                 Coins[coin].ResetScorePickups();
             }
-            gameLevel.ResetLevel();
-
             renderTarget = new RenderTarget2D(graphicsDevice, (int)gameLevel.GetLevelSize().X, (int)gameLevel.GetLevelSize().Y);
-
         }
 
         private void DrawRenderTarget(SpriteBatch spritebatch, GraphicsDevice graphicsDevice, GraphicsDeviceManager graphics)

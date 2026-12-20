@@ -30,8 +30,6 @@ namespace Tutorial1.Scripts
                 isPlaying = true;
             }
 
-            KeyboardState keyState = Keyboard.GetState();
-
             return E_GameStates.MENU;
 
             

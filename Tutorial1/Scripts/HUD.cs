@@ -16,21 +16,21 @@ namespace Tutorial1.Scripts
         private Button startButton;
         private Button continueButton;
         private Button endGameButton;
-        private Vector2 startButtonDimensions;
+        private Vector2 buttonDimensions;
 
 
         public void LoadContent(ContentManager content, GraphicsDeviceManager graphics)
         {
-            startButtonDimensions = new Vector2(72, 144);
+            buttonDimensions = new Vector2(72, 144);
             livesIcon = content.Load<Texture2D>("heart_16x16");
             userInterfaceFont = content.Load<SpriteFont>("File");
-            startButton = new Button(content.Load<Texture2D>("Play01"),new Vector2((graphics.PreferredBackBufferWidth / 2 - startButtonDimensions.X), (graphics.PreferredBackBufferHeight - (graphics.PreferredBackBufferHeight /3 + startButtonDimensions.Y))), ("Start"));
-            continueButton = new Button(content.Load<Texture2D>("Restart"), new Vector2((graphics.PreferredBackBufferWidth / 3 + startButtonDimensions.X), (graphics.PreferredBackBufferHeight - (graphics.PreferredBackBufferHeight / 3 + startButtonDimensions.Y))), ("Retry"));
-            endGameButton = new Button(content.Load<Texture2D>("Quit"), new Vector2((graphics.PreferredBackBufferWidth / 2 + startButtonDimensions.X), (graphics.PreferredBackBufferHeight - (graphics.PreferredBackBufferHeight / 3 + startButtonDimensions.Y))), ("Exit"));
+            startButton = new Button(content.Load<Texture2D>("Play01"),new Vector2((graphics.PreferredBackBufferWidth / 2 - buttonDimensions.X), (graphics.PreferredBackBufferHeight - (graphics.PreferredBackBufferHeight /3 + buttonDimensions.Y))), ("Start"));
+            continueButton = new Button(content.Load<Texture2D>("Restart"), new Vector2((graphics.PreferredBackBufferWidth / 2 - buttonDimensions.X), (graphics.PreferredBackBufferHeight - (graphics.PreferredBackBufferHeight / 4 + buttonDimensions.Y))), ("Retry"));
+            endGameButton = new Button(content.Load<Texture2D>("Quit"), new Vector2((graphics.PreferredBackBufferWidth / 2 - buttonDimensions.X), (graphics.PreferredBackBufferHeight - (graphics.PreferredBackBufferHeight / 3 + buttonDimensions.Y))), ("Exit"));
         }
-        public void Update(SceneManager scene, GraphicsDevice graphics)
+        public void Update(SceneManager scene, GraphicsDevice graphics, ContentManager content, GraphicsDeviceManager graphicsDevice)
         {
-            startButton.Update(scene, graphics);
+            startButton.Update(scene,graphics);
             continueButton.Update(scene, graphics);
             endGameButton.Update(scene, graphics);
         }

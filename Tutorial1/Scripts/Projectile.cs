@@ -16,7 +16,7 @@ namespace Tutorial1.Scripts
         private ContentManager content;
         private GraphicsDevice graphicsDevice;
         private GraphicsDeviceManager graphicManager;
-        private List<Texture2D> projectileTex;
+        public List<Texture2D> projectileTex;
         private Vector2 currentPos;
         private int speed;
 
@@ -81,6 +81,16 @@ namespace Tutorial1.Scripts
                     inUse = false;
                 }
                 return projectileRect.Intersects(creatureRect);
+        }
+        public bool CollidesWithProjectile(Projectile proj)
+        {
+            Rectangle projectileRect = new Rectangle((int)currentPos.X, (int)currentPos.Y, projectileTex[0].Width, projectileTex[0].Height);
+            Rectangle projectile2Rect = new Rectangle((int)proj.GetCurrentPos().X, (int)proj.GetCurrentPos().Y, 52, 72);
+            if (projectile2Rect.Intersects(projectileRect))
+            {
+                inUse = false;
+            }
+            return projectileRect.Intersects(projectile2Rect);
         }
 
         public void SetInUse(Vector2 startPos)

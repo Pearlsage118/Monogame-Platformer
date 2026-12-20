@@ -31,11 +31,10 @@ namespace Tutorial1.Scripts
             graphicsDevice.Clear(Color.DarkViolet);
 
             spriteBatch.Begin();
-            gameHud.SetMessage("You Win!, try again and beat your score!");
+            gameHud.SetMessage("You Win!, Here is your final score!");
             gameHud.DrawString(spriteBatch, new Vector2((graphics.PreferredBackBufferWidth / 3), (graphics.PreferredBackBufferHeight / 2 - 150)), Color.CadetBlue);
-            gameHud.SetScore("Final Score");
-            gameHud.DrawString(spriteBatch, new Vector2((graphics.PreferredBackBufferWidth / 2 - 100), (graphics.PreferredBackBufferHeight / 2 - 100)), Color.CadetBlue);
-            gameHud.DrawContinueButton(spriteBatch);
+            gameHud.SetScore("Final Score:");
+            gameHud.DrawString(spriteBatch, new Vector2((graphics.PreferredBackBufferWidth / 2 - 150), (graphics.PreferredBackBufferHeight / 2 - 100)), Color.CadetBlue);
             gameHud.DrawEndButton(spriteBatch);
             spriteBatch.End();
 

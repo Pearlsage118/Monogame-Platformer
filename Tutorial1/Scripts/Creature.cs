@@ -165,6 +165,18 @@ namespace Tutorial1.Scripts
         }
 
 
+        // enemies cannot stand on platforms
+        public bool isEnemyOnFloor()
+        {
+            bool OnFloor = levelRef.IsWall(currentPos.X, currentPos.Y + boundsFrame.Height) || levelRef.IsWall(currentPos.X + boundsFrame.Width - 1, currentPos.Y + boundsFrame.Height);
+            bool SameRow = levelRef.IsInSameRow(currentPos.X, currentPos.Y + boundsFrame.Height) || levelRef.IsInSameRow(currentPos.X + boundsFrame.Width - 1, currentPos.Y + boundsFrame.Height);
+            if (OnFloor && !SameRow)
+            {
+                return true;
+            }
+            return false;
+        }
+
         public void JumpOrFall()
         {
             if (isJumping)
@@ -211,7 +223,6 @@ namespace Tutorial1.Scripts
             }
             return false;
         }
-
 
 
         public void Draw(SpriteBatch spriteBatch)

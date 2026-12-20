@@ -42,6 +42,11 @@ namespace Tutorial1.Scripts
             healthTexture = content.Load<Texture2D>("heart_16x16");
             scoreTexture = content.Load<Texture2D>("coin");
             wallDimensions = new Vector2(wallTexture.Width, wallTexture.Height);
+            SetSpawnPoints();
+        }
+
+        public void SetSpawnPoints()
+        {
             for (int col = 0; col < GetArrayWidth(); col++)
             {
                 for (int row = 0; row < GetArrayHeight(); row++)
@@ -59,7 +64,7 @@ namespace Tutorial1.Scripts
                     }
                     if (tileToken == 'C')
                     {
-                        Vector2 spawnPos = new Vector2(wallDimensions.X * col + wallDimensions.X/2, wallDimensions.Y * row + wallDimensions.Y/2);
+                        Vector2 spawnPos = new Vector2(wallDimensions.X * col + wallDimensions.X / 2, wallDimensions.Y * row + wallDimensions.Y / 2);
                         coinPickUps.Add(spawnPos);
                     }
                     if (tileToken == 'H')
@@ -78,7 +83,7 @@ namespace Tutorial1.Scripts
                     }
                     if (tileToken == 'S')
                     {
-                        nextLevelSpawnPoint = new Vector2(wallDimensions.X * col, (wallDimensions.Y * row) + 52);
+                        nextLevelSpawnPoint = new Vector2(wallDimensions.X * col, (wallDimensions.Y * row) + wallDimensions.Y / 2);
                     }
                 }
             }
@@ -104,6 +109,14 @@ namespace Tutorial1.Scripts
                 BuildNewLevel();
             }
         }
+        public void ClearSpawnPoints()
+        {
+            _enemySpawnPoints.Clear();
+            batSpawnPoints.Clear();
+            rangeSpawnPoints.Clear();
+            healthPickUps.Clear();
+            coinPickUps.Clear();
+        }
         public void ResetLevel()
         {
             currentlevelNum = 1;
@@ -113,7 +126,10 @@ namespace Tutorial1.Scripts
         {
             return currentlevelNum;
         }
-
+        public void SetLevelNumber(int levelNumber)
+        {
+            currentlevelNum = levelNumber;
+        }
         public int GetArrayWidth() => levelContent[0].Length; //columns
         public int GetArrayHeight() => levelContent.Length; //rows
 

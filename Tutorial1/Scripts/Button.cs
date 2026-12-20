@@ -1,7 +1,8 @@
 ﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Content;
+using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using Microsoft.Xna.Framework.Media;
 using System;
 using System.Security.Cryptography.X509Certificates;
 
@@ -15,7 +16,6 @@ namespace Tutorial1.Scripts
         private Color shade = Color.White;
         private MouseState lastMouseState;
         private string buttonType;
-        public bool restart;
         public static Button self;
 
         public Button(Texture2D sprite, Vector2 pos, string button)
@@ -41,9 +41,8 @@ namespace Tutorial1.Scripts
                 }
                 if (mouse.LeftButton == ButtonState.Pressed && lastMouseState.LeftButton == ButtonState.Released && buttonType == ("Retry"))
                 {
-                    restart = true;
-                    scene.SwitchState(E_GameStates.GAME);
                     PlayGame.self.ResetAll(graphics);
+                    scene.SwitchState(E_GameStates.GAME);
                 }
                 if (mouse.LeftButton == ButtonState.Pressed && lastMouseState.LeftButton == ButtonState.Released && buttonType == ("Exit"))
                 {
@@ -57,6 +56,7 @@ namespace Tutorial1.Scripts
 
             lastMouseState = mouse;
         }
+
         public void Draw(SpriteBatch spriteBatch)
         {
             spriteBatch.Draw(entitySprite, position, shade);
