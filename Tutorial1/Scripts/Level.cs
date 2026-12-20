@@ -22,6 +22,7 @@ namespace Tutorial1.Scripts
         public List<Vector2> healthPickUps = new List<Vector2>();
         public List<Vector2> coinPickUps = new List<Vector2>();
         public Vector2 playerspawn;
+        public Vector2 nextLevelSpawnPoint;
         public List<Vector2> collidersSpawn = new List<Vector2>();
         private int currentlevelNum;
         public Audio gameAudio;
@@ -74,6 +75,10 @@ namespace Tutorial1.Scripts
                     {
                         Vector2 spawnPos = new Vector2(wallDimensions.X * col, (wallDimensions.Y * row) + 56);
                         rangeSpawnPoints.Add(spawnPos);
+                    }
+                    if (tileToken == 'S')
+                    {
+                        nextLevelSpawnPoint = new Vector2(wallDimensions.X * col, (wallDimensions.Y * row) + 52);
                     }
                 }
             }

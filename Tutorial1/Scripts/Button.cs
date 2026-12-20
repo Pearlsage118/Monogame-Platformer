@@ -27,7 +27,7 @@ namespace Tutorial1.Scripts
             self = this;
         }
 
-        public void Update(SceneManager scene)
+        public void Update(SceneManager scene, GraphicsDevice graphics)
         {
             MouseState mouse = Mouse.GetState();
             Rectangle cursor = new Rectangle(mouse.Position.X,mouse.Position.Y,1,1);
@@ -43,6 +43,7 @@ namespace Tutorial1.Scripts
                 {
                     restart = true;
                     scene.SwitchState(E_GameStates.GAME);
+                    PlayGame.self.ResetAll(graphics);
                 }
                 if (mouse.LeftButton == ButtonState.Pressed && lastMouseState.LeftButton == ButtonState.Released && buttonType == ("Exit"))
                 {

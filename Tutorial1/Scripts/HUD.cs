@@ -28,11 +28,11 @@ namespace Tutorial1.Scripts
             continueButton = new Button(content.Load<Texture2D>("Restart"), new Vector2((graphics.PreferredBackBufferWidth / 3 + startButtonDimensions.X), (graphics.PreferredBackBufferHeight - (graphics.PreferredBackBufferHeight / 3 + startButtonDimensions.Y))), ("Retry"));
             endGameButton = new Button(content.Load<Texture2D>("Quit"), new Vector2((graphics.PreferredBackBufferWidth / 2 + startButtonDimensions.X), (graphics.PreferredBackBufferHeight - (graphics.PreferredBackBufferHeight / 3 + startButtonDimensions.Y))), ("Exit"));
         }
-        public void Update(SceneManager scene)
+        public void Update(SceneManager scene, GraphicsDevice graphics)
         {
-            startButton.Update(scene);
-            continueButton.Update(scene);
-            endGameButton.Update(scene);
+            startButton.Update(scene, graphics);
+            continueButton.Update(scene, graphics);
+            endGameButton.Update(scene, graphics);
         }
         public void SetMessage(string message)
         {

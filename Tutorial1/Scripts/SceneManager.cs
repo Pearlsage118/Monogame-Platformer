@@ -53,9 +53,9 @@ namespace Tutorial1.Scripts
         {
             currentSceneState = nextState;
         }
-        public void Update(Game1 game, GameTime gameTime, GraphicsDevice graphicsDevice, GraphicsDeviceManager graphics)
+        public void Update(Game1 game, GameTime gameTime, GraphicsDevice graphicsDevice, GraphicsDeviceManager graphics,ContentManager content)
         {
-            HUD.Update(this);
+            HUD.Update(this, graphicsDevice);
             double deltaTime = gameTime.ElapsedGameTime.TotalSeconds;
             //Update the active scene and check for state transitions
             switch (currentSceneState)
@@ -67,7 +67,7 @@ namespace Tutorial1.Scripts
 
 
                 case E_GameStates.GAME:
-                    SwitchState(playScene.Update(game,graphicsDevice,graphics,gameTime));
+                    SwitchState(playScene.Update(game,graphicsDevice,graphics,gameTime,content));
                     break;
 
 

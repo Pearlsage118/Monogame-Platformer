@@ -17,6 +17,7 @@ namespace Tutorial1.Scripts
 {
     internal class PlayGame
     {
+        public static PlayGame self;
         private Player player;
         private List<Enemy> enemyList;
         private List<Enemy> projectileEnemies;
@@ -28,8 +29,6 @@ namespace Tutorial1.Scripts
         private bool JumpIsPressed;
         private RenderTarget2D renderTarget;
         private ContentManager contentManager;
-        private GraphicsDevice graphics;
-        private GraphicsDeviceManager graphicsDeviceManager;
 
         //parallax stuff
         private List<Texture2D> backgrounds = new List<Texture2D>();
@@ -54,6 +53,7 @@ namespace Tutorial1.Scripts
         private bool isPlaying;
         public PlayGame(ContentManager cm, Audio GA)
         {
+            self = this;
             gameAudio = GA;
             isPlaying = false;
             isShooting = false;
@@ -63,7 +63,7 @@ namespace Tutorial1.Scripts
             Rectangle entityRenderFrame = new Rectangle(52 * 9, 0, 52, 72);
             gameLevel = new Level();
 
-            Rectangle collectableRenderFrame = new Rectangle(160, 400, 16, 16);
+            Rectangle collectableRenderFrame = new Rectangle(0, 0, 16, 16);
             Rectangle projectileRenderFrame = new Rectangle(0, 0, 16, 16);
             JumpIsPressed = false;
             // Instantiate Object Lists
@@ -78,10 +78,6 @@ namespace Tutorial1.Scripts
             projectileEnemies = new List<Enemy>();
             bats = new List<Enemy>();
 
-            // Instantiate Collectables
-
-            nextLevel = new LevelSwap(new Vector2(300f, 900f), gameLevel, collectableRenderFrame);
-
             // parallax stuff
             currentPos = new Vector2(0, 0);
         }
@@ -90,7 +86,6 @@ namespace Tutorial1.Scripts
         {
             contentManager = content;
             gameLevel.LoadContent(content, "CaveWall");
-            nextLevel.LoadContent(content, "nextlevel");
 
             renderTarget = new RenderTarget2D(graphicsDevice, (int)gameLevel.GetLevelSize().X, (int)gameLevel.GetLevelSize().Y);
 
@@ -141,7 +136,8 @@ namespace Tutorial1.Scripts
                 healthUps[heart].LoadContent(content, "heart_16x16");
             }
             player = new Player(gameLevel.playerspawn, 3, gameLevel, new Rectangle(52 * 9, 0, 52, 72), gameAudio);
-
+            nextLevel = new LevelSwap(gameLevel.nextLevelSpawnPoint, gameLevel, new Rectangle(0, 0, 16, 16));
+            nextLevel.LoadContent(content, "nextlevel");
             player.LoadContent(content, "Chara6");
 
             //background assests
@@ -163,7 +159,7 @@ namespace Tutorial1.Scripts
         }
 
 
-        public E_GameStates Update(Game1 game, GraphicsDevice graphicsDevice, GraphicsDeviceManager graphics, GameTime gameTime)
+        public E_GameStates Update(Game1 game, GraphicsDevice graphicsDevice, GraphicsDeviceManager graphics, GameTime gameTime, ContentManager content)
         {
             double delta = gameTime.ElapsedGameTime.TotalSeconds;
             if (isShooting)
@@ -175,6 +171,8 @@ namespace Tutorial1.Scripts
                     shotTimer = shotTimerLimit;
                 }
             }
+
+            // Coin animation
             for (int i = 0; i < Coins.Count; i++)
             {
                 Coins[i].SetAnimationState(E_CollectableAnim.IDLE);
@@ -204,10 +202,15 @@ namespace Tutorial1.Scripts
             //player collides with healthUp
             for (int heart = 0; heart < healthUps.Count; heart++)
             {
-                if (playerCollider.Intersects(healthUps[heart].GetCollider()) && healthUps[heart].inUse == true)
+                if (playerCollider.Intersects(healthUps[heart].GetCollider()) && healthUps[heart].inUse == true && player.currentLives! > player.initialLives)
                 {
                     gameAudio.PlaySFX(0.15f, 7);
                     healthUps[heart].IncreaseHealth(player);
+                    healthUps[heart].inUse = false;
+                }
+                else if (playerCollider.Intersects(healthUps[heart].GetCollider()) && healthUps[heart].inUse && player.currentLives == player.initialLives)
+                {
+                    player.score = player.score + 100;
                     healthUps[heart].inUse = false;
                 }
             }
@@ -224,7 +227,25 @@ namespace Tutorial1.Scripts
             //player collides with levelswap
             if (playerCollider.Intersects(levelCollider))
             {
-                gameLevel.NextLevel();
+                if (gameLevel.GetLevelNumber() == 1)
+                {
+                    gameLevel.NextLevel();
+                    Coins.Clear();
+                    healthUps.Clear();
+                    playerBulletsLeft.Clear();
+                    playerBulletsRight.Clear();
+                    enemyBullets.Clear();
+                    enemyList.Clear();
+                    bats.Clear();
+                    projectileEnemies.Clear();
+                    nextLevel.LoadLevelEntities(content, graphicsDevice, graphics);
+                    player.currentPos = gameLevel.playerspawn;
+                    nextLevel.position = gameLevel.nextLevelSpawnPoint;
+                }
+                else
+                {
+                    return E_GameStates.VICTORY;
+                }
             }
 
 
@@ -320,6 +341,8 @@ namespace Tutorial1.Scripts
                     {
                         playerBulletsRight[fire].ResetProjectile();
                         enemyList[orc].inUse = false;
+                        player.score += 100;
+                        enemyList[orc].currentPos = new Vector2(0, 0);
                     }
                 for (int bat = 0; bat < bats.Count; bat++)
                 {
@@ -327,6 +350,8 @@ namespace Tutorial1.Scripts
                     {
                         playerBulletsRight[fire].ResetProjectile();
                         bats[bat].inUse = false;
+                        player.score += 100;
+                        bats[bat].currentPos = new Vector2(0, 0);
                     }
                 }
                 for (int shooter = 0; shooter < projectileEnemies.Count; shooter++)
@@ -335,6 +360,19 @@ namespace Tutorial1.Scripts
                     {
                         playerBulletsRight[fire].ResetProjectile();
                         projectileEnemies[shooter].inUse = false;
+                        player.score += 100;
+                        projectileEnemies[shooter].currentPos = new Vector2(0, 0);
+
+                    }
+                }
+                for (int arrow = 0; arrow < enemyBullets.Count; arrow++)
+                {
+                    if (playerBulletsLeft[fire].CollidesWith(projectileEnemies[arrow]) && projectileEnemies[arrow].inUse)
+                    {
+                        playerBulletsLeft[fire].ResetProjectile();
+                        projectileEnemies[arrow].inUse = false;
+                        playerBulletsLeft[arrow].ResetProjectile();
+
                     }
                 }
             }
@@ -374,6 +412,7 @@ namespace Tutorial1.Scripts
                     {
                         enemyList[orc].inUse = false;
                         playerBulletsLeft[fire].ResetProjectile();
+                        player.score += 100;
                         enemyList[orc].currentPos = new Vector2(0, 0);
                     }
                 for (int bat = 0; bat < bats.Count; bat++)
@@ -382,6 +421,7 @@ namespace Tutorial1.Scripts
                     {
                         playerBulletsLeft[fire].ResetProjectile();
                         bats[bat].inUse = false;
+                        player.score += 100;
                         bats[bat].currentPos = new Vector2(0, 0);
                     }
                 }
@@ -391,7 +431,19 @@ namespace Tutorial1.Scripts
                     {
                         playerBulletsLeft[fire].ResetProjectile();
                         projectileEnemies[shooter].inUse = false;
+                        player.score += 100;
                         projectileEnemies[shooter].currentPos = new Vector2(0, 0);
+
+                    }
+                }
+                for (int arrow = 0; arrow < enemyBullets.Count; arrow++)
+                {
+                    if (playerBulletsLeft[fire].CollidesWith(projectileEnemies[arrow]) && projectileEnemies[arrow].inUse)
+                    {
+                        playerBulletsLeft[fire].ResetProjectile();
+                        projectileEnemies[arrow].inUse = false;
+                        playerBulletsLeft[arrow].ResetProjectile();
+
                     }
                 }
             }
@@ -517,7 +569,7 @@ namespace Tutorial1.Scripts
             return E_GameStates.GAME;
 
         }
-        private void ResetAll(GraphicsDevice graphicsDevice)
+        public void ResetAll(GraphicsDevice graphicsDevice)
         {
             // reset everthing
             isPlaying = false;
@@ -573,7 +625,7 @@ namespace Tutorial1.Scripts
 
             gameLevel.Draw(spritebatch);
             player.Draw(spritebatch);
-
+            nextLevel.Draw(spritebatch);
             for (int orc = 0; orc < enemyList.Count; orc++)
             {
                 if (enemyList[orc].inUse == true)
@@ -616,7 +668,7 @@ namespace Tutorial1.Scripts
                     enemyBullets[arrow].Draw(spritebatch);
                 }
             }
-            nextLevel.Draw(spritebatch, collectableFrame);
+           // nextLevel.Draw(spritebatch, collectableFrame);
             for (int images = 0; images < 7; images++)
             {
                 spritebatch.Draw(foreground, new Vector2((foreground.Width * images) + currentPos.X * 0.1f, 120), Color.White);
@@ -671,7 +723,7 @@ namespace Tutorial1.Scripts
             gameHud.SetMessage("Lives: ");
             gameHud.DrawString(spriteBatch, new Vector2(20, 0), Color.Blue);
             for (int life = 0; life < 3; life++)
-            gameHud.DrawLives(spriteBatch, new Vector2(0, 10), player.GetLives());
+            gameHud.DrawLives(spriteBatch, new Vector2(20, 10), player.GetLives());
             gameHud.SetMessage("Score: " + GetScore());
             gameHud.DrawString(spriteBatch, new Vector2(graphics.PreferredBackBufferWidth - 400, 0), Color.Blue);
             spriteBatch.End();

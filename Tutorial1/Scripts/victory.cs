@@ -24,19 +24,6 @@ namespace Tutorial1.Scripts
                 isPlaying = true;
             }
 
-
-            KeyboardState keyState = Keyboard.GetState();
-
-            if (keyState.IsKeyDown(Keys.Space))
-            {
-                isPlaying = false;
-                if (MediaPlayer.State == MediaState.Playing)
-                {
-                    MediaPlayer.Stop();
-                }
-                return E_GameStates.MENU;
-            }
-
             return E_GameStates.VICTORY;
         }
         public void Draw(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch, HUD gameHud, GraphicsDeviceManager graphics)

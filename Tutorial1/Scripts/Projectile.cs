@@ -74,13 +74,13 @@ namespace Tutorial1.Scripts
 
         public bool CollidesWith(Creature creature)
         {
-            Rectangle projectileRect = new Rectangle((int)currentPos.X, (int)currentPos.Y, projectileTex[0].Width, projectileTex[0].Height);
-            Rectangle creatureRect = new Rectangle((int)creature.currentPos.X, (int)creature.currentPos.Y, 52, 72);
-            if (creatureRect.Intersects(projectileRect))
-            {
-                inUse = false;
-            }
-            return projectileRect.Intersects(creatureRect);
+                    Rectangle projectileRect = new Rectangle((int)currentPos.X, (int)currentPos.Y, projectileTex[0].Width, projectileTex[0].Height);
+                    Rectangle creatureRect = new Rectangle((int)creature.currentPos.X, (int)creature.currentPos.Y, 52, 72);
+                 if (creatureRect.Intersects(projectileRect))
+                {
+                    inUse = false;
+                }
+                return projectileRect.Intersects(creatureRect);
         }
 
         public void SetInUse(Vector2 startPos)

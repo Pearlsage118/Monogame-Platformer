@@ -26,9 +26,16 @@ namespace Tutorial1.Scripts
             entitySprite = content.Load<Texture2D>(assetName);
         }
 
-        public void Draw(SpriteBatch spriteBatch, Rectangle sourceRectangle)
+        public void LoadLevelEntities(ContentManager c, GraphicsDevice gd, GraphicsDeviceManager gdm)
         {
-            spriteBatch.Draw(entitySprite, position, sourceRectangle, Color.White);
+            PlayGame.self.LoadContent(c, gdm, gd);
+        }
+
+
+
+        public void Draw(SpriteBatch spriteBatch)
+        {
+            spriteBatch.Draw(entitySprite, position, Color.White);
         }
 
         public Vector2 GetPos() => position;

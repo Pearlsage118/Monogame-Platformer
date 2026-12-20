@@ -32,21 +32,6 @@ namespace Tutorial1.Scripts
 
             KeyboardState keyState = Keyboard.GetState();
 
-
-            if (keyState.IsKeyDown(Keys.Space))
-            {
-                isPlaying = false;
-                if(MediaPlayer.State == MediaState.Playing)
-                {
-                    MediaPlayer.Stop();
-                }
-                return E_GameStates.GAME;
-            }
-
-            if (keyState.IsKeyDown(Keys.Q))
-            {
-                return E_GameStates.GAME_OVER;
-            }
             return E_GameStates.MENU;
 
             
